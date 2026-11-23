@@ -214,6 +214,13 @@ section{scroll-margin-top:4.5rem}
   .tabs a{font-size:1rem}
 }
 
+
+/* Testimonials from the feedback sheet */
+.tlist{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));margin-bottom:1rem}
+.tlist figure.quote{margin:0;max-width:none;padding:1.1rem 1.2rem;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:.6rem;background:var(--surface)}
+.tlist .stars{color:hsl(var(--h) 75% var(--l));font-size:1.2rem;letter-spacing:.1em;margin-bottom:.4rem}
+.tlist blockquote p{margin:0}
+.tlist figcaption{margin-top:.6rem}
 </style>
 </head>
 <body>
@@ -278,11 +285,11 @@ section{scroll-margin-top:4.5rem}
   </section>
   <section id="reviews" data-s="Client testimonials">
     <div class="wrap">
-      <h2>What clients say</h2>
-      <!-- To add a review, copy this block and replace the text (get permission first):
-      <figure class="quote"><blockquote><p>“Review text here.”</p></blockquote><figcaption>First name, City</figcaption></figure>
-      -->
-      <div class="reviews"><p>Client reviews will appear here. After your check-up, I’ll ask if you’d like to share your experience.</p></div>
+      <h2>Featured client testimonials</h2>
+      <div id="tlist" class="tlist"></div>
+      <div class="reviews" id="tempty"><p>Client testimonials will appear here. After your check-up, I’ll ask if you’d like to share your experience.</p></div>
+      <p class="note" id="tnote" hidden>Selected from client feedback and shared with permission. <a id="glink" href="#" target="_blank" rel="noopener" hidden>Read all reviews on Google</a></p>
+      <div class="actions"><a class="btn alt" id="fblink" href="#" target="_blank" rel="noopener" hidden>Share your feedback</a></div>
     </div>
   </section>
 </div>
@@ -570,6 +577,66 @@ document.addEventListener('click', function (e) { if (!e.target.closest('.search
   if (start && names.indexOf(start) === -1 && start !== 'book') {
     var t = document.getElementById(start); if (t && t.scrollIntoView) t.scrollIntoView();
   }
+})();
+</script>
+<script>
+// Testimonials: reads the "Website" tab of the feedback sheet (published as CSV).
+(function () {
+  var CSV_URL    = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSdbQp44z4FfVTm049Bg4V-ahqQ6YAfiYQG9lyUrYpYyuITVHDGU3U6kg6qX-pQg14y2UInTFd9U0Kc/pub?gid=589918529&single=true&output=csv";  // paste the published CSV link of the Website tab here
+  var FORM_URL   = "";  // optional: your Google Form link, adds a "Share your feedback" button
+  var GOOGLE_URL = "";  // optional: your Google reviews link, adds "Read all reviews on Google"
+  var MAX_SHOWN  = 6;
+
+  var list = document.getElementById('tlist'), empty = document.getElementById('tempty'),
+      note = document.getElementById('tnote'), glink = document.getElementById('glink'),
+      fb = document.getElementById('fblink');
+  if (!list) return;
+  if (FORM_URL) { fb.href = FORM_URL; fb.hidden = false; }
+  if (GOOGLE_URL) { glink.href = GOOGLE_URL; glink.hidden = false; }
+  if (!CSV_URL) return;
+
+  function parseCSV(text) {
+    var rows = [], row = [], f = '', q = false, i, c;
+    for (i = 0; i < text.length; i++) {
+      c = text.charAt(i);
+      if (q) {
+        if (c === '"') { if (text.charAt(i + 1) === '"') { f += '"'; i++; } else { q = false; } }
+        else { f += c; }
+      } else if (c === '"') { q = true; }
+      else if (c === ',') { row.push(f); f = ''; }
+      else if (c === '\n') { row.push(f); rows.push(row); row = []; f = ''; }
+      else if (c !== '\r') { f += c; }
+    }
+    if (f.length || row.length) { row.push(f); rows.push(row); }
+    return rows;
+  }
+
+  function card(name, rating, text) {
+    var fig = document.createElement('figure'); fig.className = 'quote';
+    var n = parseInt(rating, 10);
+    if (n >= 1 && n <= 5) {
+      var s = document.createElement('div'); s.className = 'stars';
+      s.setAttribute('role', 'img'); s.setAttribute('aria-label', n + ' out of 5 stars');
+      s.textContent = new Array(n + 1).join('\u2605') + new Array(6 - n).join('\u2606');
+      fig.appendChild(s);
+    }
+    var bq = document.createElement('blockquote'), p = document.createElement('p');
+    p.textContent = '\u201C' + text.trim() + '\u201D'; bq.appendChild(p); fig.appendChild(bq);
+    if (name && name.trim()) {
+      var cap = document.createElement('figcaption'); cap.textContent = '\u2014 ' + name.trim(); fig.appendChild(cap);
+    }
+    return fig;
+  }
+
+  fetch(CSV_URL).then(function (r) { return r.ok ? r.text() : Promise.reject(); }).then(function (t) {
+    var rows = parseCSV(t); rows.shift();                       // drop the header row
+    var items = rows.filter(function (r) { return r.length >= 3 && r[2] && r[2].trim(); });
+    items.reverse();                                            // newest first
+    items = items.slice(0, MAX_SHOWN);
+    if (!items.length) return;
+    items.forEach(function (r) { list.appendChild(card(r[0], r[1], r[2])); });  // textContent only, never HTML
+    empty.hidden = true; note.hidden = false;
+  }).catch(function () { /* leave the placeholder in place */ });
 })();
 </script>
 </body>
