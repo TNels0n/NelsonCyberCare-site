@@ -226,6 +226,19 @@ section{scroll-margin-top:4.5rem}
 #glink{color:#0b6fa8;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 #glink:hover{text-decoration-thickness:2px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #glink{color:#8fd0ff}}
+
+/* Home is just the hero: bigger Call and Book buttons fill the space */
+.hero{display:flex;align-items:center;min-height:70vh;min-height:calc(100svh - 12rem)}
+.hero .wrap{width:100%}
+.hero .actions{gap:1rem;margin-top:2rem}
+.hero .actions .btn{flex:1 1 17rem;display:flex;align-items:center;justify-content:center;text-align:center;min-height:4.5rem;padding:1rem 1.5rem;font-size:1.35rem;border-radius:.8rem}
+@media (max-width:40rem){
+  .hero .actions{flex-direction:column;align-items:stretch}
+  .hero .actions .btn{flex:none;min-height:5rem;font-size:1.4rem}
+  .tabs .wrap{gap:.15rem;padding-left:.35rem;padding-right:.35rem}
+  .tabs a{padding:.4rem .1rem;font-size:.86rem}
+}
+@media (max-width:24rem){.tabs a{font-size:.78rem}}
 </style>
 </head>
 <body>
@@ -243,6 +256,7 @@ section{scroll-margin-top:4.5rem}
 </header>
 <nav class="tabs" aria-label="Main menu"><div class="wrap">
   <a href="#home" data-tab="home">Home</a>
+  <a href="#about" data-tab="about">About</a>
   <a href="#packages" data-tab="packages">Packages</a>
   <a href="#faq" data-tab="faq">FAQ</a>
   <a href="#booking" data-tab="booking" class="cta">Booking</a>
@@ -278,6 +292,8 @@ section{scroll-margin-top:4.5rem}
     </div>
   </section>
   <div class="glow-line"></div>
+</div>
+<div class="pane" id="pane-about" data-pane="about">
   <section id="about" data-s="About Tyler">
     <div class="wrap about">
       <img class="photo" src="BusinessPose1.JPG" alt="Tyler Nelson, owner of Nelson Cyber Care" width="480" height="480">
@@ -543,7 +559,7 @@ document.addEventListener('click', function (e) { if (!e.target.closest('.search
 // Tabs: Home, Packages, FAQ, Booking (runs on its own so nothing else on the page can stop it)
 (function () {
   var panes = document.querySelectorAll('.pane'), links = document.querySelectorAll('.tabs a');
-  var names = ['home', 'packages', 'faq', 'booking'], current = null;
+  var names = ['home', 'about', 'packages', 'faq', 'booking'], current = null;
   function show(name) {
     for (var i = 0; i < panes.length; i++) {
       panes[i].classList.toggle('active', panes[i].getAttribute('data-pane') === name);
