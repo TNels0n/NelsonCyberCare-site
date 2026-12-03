@@ -239,6 +239,12 @@ section{scroll-margin-top:4.5rem}
   .tabs a{padding:.4rem .1rem;font-size:.86rem}
 }
 @media (max-width:24rem){.tabs a{font-size:.78rem}}
+
+/* "Most popular" badge */
+.plan{position:relative}
+.badge{position:absolute;top:-.95rem;left:1.2rem;background:#4f46c8;color:#fff;font-weight:700;font-size:.85rem;letter-spacing:.02em;padding:.25rem .8rem;border-radius:999px;box-shadow:0 2px 8px rgba(79,70,200,.35)}
+.deal h3{margin-top:1rem}
+.deal h3:first-child{margin-top:0}
 </style>
 </head>
 <body>
@@ -283,9 +289,9 @@ section{scroll-margin-top:4.5rem}
         <div class="term">
           <span>$ secure --home-network</span>
           <span class="ok">[ ok ] router locked down</span>
-          <span class="ok">[ ok ] guest network created</span>
-          <span class="ok">[ ok ] DNS filtering on</span>
-          <span class="ok">[ ok ] 2FA enabled</span>
+          <span class="ok">[ ok ] guest Wi‑Fi created</span>
+          <span class="ok">[ ok ] dangerous sites blocked</span>
+          <span class="ok">[ ok ] extra login step on</span>
           <span class="cur">&nbsp;</span>
         </div>
       </div>
@@ -318,75 +324,81 @@ section{scroll-margin-top:4.5rem}
   <section id="packages" data-s="Pricing and packages">
     <div class="wrap">
       <h2>Simple, flat pricing</h2>
-      <p>You pay one price for each package. No hourly surprises.</p>
+      <p>You pay one price for each package. No hourly surprises. Every visit is in person, at your home.</p>
       <div class="plans">
         <div class="plan p-basic">
           <h3>Basic</h3>
-          <div class="price">$50</div>
+          <div class="price">$80</div>
           <ul>
-            <li>Complete Wi‑Fi and router security</li>
-            <li>Guest network and filtered DNS</li>
+            <li>Lock down your home Wi‑Fi</li>
+            <li>A separate Wi‑Fi for guests and smart devices</li>
           </ul>
           <details class="more"><summary>See everything included</summary><ul>
-            <li>New admin login and updated router firmware</li>
-            <li>Strongest Wi‑Fi encryption and a strong passphrase</li>
-            <li>WPS and remote management turned off</li>
-            <li>UPnP off and port forwarding reviewed</li>
-            <li>Separate guest network</li>
-            <li>Malware-blocking DNS settings</li>
-            <li>Review of every device on your network</li>
+            <li>Change the router’s password so only you can control it</li>
+            <li>Update the router so known security problems are fixed</li>
+            <li>Set the strongest Wi‑Fi protection and a strong Wi‑Fi password</li>
+            <li>Switch off router settings that hackers like to use to get in</li>
+            <li>Set up a separate guest Wi‑Fi, so visitors and smart devices stay away from your computers</li>
+            <li>Turn on a safety filter that blocks known dangerous websites</li>
+            <li>Check every device connected to your Wi‑Fi and remove any you don’t recognize</li>
           </ul></details>
         </div>
         <div class="plan feat p-reg">
+          <span class="badge">Most popular</span>
           <h3>Regular</h3>
-          <div class="price">$75</div>
+          <div class="price">$139</div>
           <ul>
             <li>Everything in Basic</li>
-            <li>Up to 2 computers secured and updated</li>
-            <li>Device encryption</li>
+            <li>Up to 2 computers protected and updated</li>
+            <li>Files locked so no one can read them if a computer is lost or stolen</li>
           </ul>
           <details class="more"><summary>See everything included</summary><ul>
-            <li>All updates installed and automatic updates on</li>
-            <li>Antivirus, firewall, and browser protections turned on</li>
-            <li>Separate admin and everyday accounts</li>
-            <li>Screen lock set up, and disk encryption turned on</li>
-            <li>Find-my-device turned on, remote access turned off</li>
-            <li>Unused apps removed</li>
-            <li>Saved browser passwords moved to a password manager</li>
+            <li>Install all updates, and set them to install on their own from now on</li>
+            <li>Make sure the built-in virus protection is turned on and working</li>
+            <li>Set up a separate everyday account, so a virus can’t take over the whole computer</li>
+            <li>Set the screen to lock when you step away</li>
+            <li>Scramble the hard drive so no one can read your files if the computer is lost or stolen</li>
+            <li>Turn on “Find my device,” so you can locate or lock a lost computer</li>
+            <li>Turn off ways for others to take control of your computer from far away</li>
+            <li>Remove programs you don’t use or that look suspicious</li>
+            <li>Move passwords saved in your web browser into a safer password manager</li>
           </ul></details>
         </div>
         <div class="plan p-prem">
           <h3>Premium</h3>
-          <div class="price">$125</div>
+          <div class="price">$199</div>
           <ul>
             <li>Everything in Regular</li>
-            <li>Up to 4 phones/tablets and 8 smart devices</li>
-            <li>2FA/MFA on your accounts</li>
+            <li>Up to 4 phones or tablets and 8 smart devices</li>
+            <li>An extra login step on your most important accounts</li>
           </ul>
           <details class="more"><summary>See everything included</summary><ul>
-            <li>Phone and tablet updates, passcodes, and app permissions reviewed</li>
-            <li>Unknown apps and profiles removed</li>
-            <li>Smart devices moved to the guest network</li>
-            <li>Default passwords changed and unnecessary features turned off</li>
-            <li>Two-step verification set up on your key accounts</li>
+            <li>Update your phones and tablets and set a strong lock</li>
+            <li>Check which apps can see your camera, microphone, and location, and turn off any that shouldn’t</li>
+            <li>Remove apps or settings you don’t recognize</li>
+            <li>Move smart devices (cameras, TVs, speakers) onto the guest Wi‑Fi, so they can’t reach your computers</li>
+            <li>Change factory passwords on smart devices and turn off features you don’t use</li>
+            <li>Add an extra login step (a code sent to your phone) on your most important accounts, like email and banking</li>
           </ul></details>
         </div>
       </div>
       <div class="addons">
         <h3>Add to any package</h3>
         <dl>
-          <dt>Extra smart device (camera, doorbell, TV, and similar)</dt><dd>$15 each</dd>
-          <dt>Extra phone, tablet, or computer</dt><dd>$30 each</dd>
+          <dt>Extra smart device (camera, doorbell, TV, and similar)</dt><dd>$20 each</dd>
+          <dt>Extra phone, tablet, or computer</dt><dd>$40 each</dd>
         </dl>
       </div>
       <div class="addons">
-        <h3>Stay protected and keep learning</h3>
+        <h3>Other services</h3>
         <dl>
-          <dt>6-month check-up (for past clients)</dt><dd>$40</dd>
-          <dt>One-on-one tech lesson (phone, email, video calls, scams)</dt><dd>$45 per hour</dd>
+          <dt>Set up a new computer or phone</dt><dd>$80 each</dd>
+          <dt>Password manager setup, plus an extra login step on your accounts</dt><dd>$50</dd>
+          <dt>6-month check-up (for past clients)</dt><dd>$50</dd>
+          <dt>One-on-one tech lesson (phones, email, scams, and everyday tech)</dt><dd>$45 per hour</dd>
         </dl>
       </div>
-      <p class="note">Introductory prices for new clients. Visits are available at your home or by video call.</p>
+      <p class="note">All visits are in person at your home. Travel fee: $10 for homes 10 or more miles from Lincoln, CA.</p>
     </div>
   </section>
   <section id="doorbell" class="band" data-s="Ring doorbell installation and bundle">
@@ -405,10 +417,13 @@ section{scroll-margin-top:4.5rem}
       </div>
       <div class="deal">
         <h3>Doorbell + installation</h3>
-        <div class="price">$120</div>
+        <div class="price">$175</div>
         <h3>Bundled with any package</h3>
-        <div class="price">$105 <small>save $15</small></div>
-        <p>Add it to Basic, Regular, or Premium and take $15 off the doorbell.</p>
+        <div class="price">$145 <small>save $30</small></div>
+        <p>Add it to Basic, Regular, or Premium and take $30 off.</p>
+        <h3>Installation only</h3>
+        <div class="price">$85</div>
+        <p>Already have a doorbell? I’ll install and secure it.</p>
         <div class="actions"><a class="btn" href="#booking">Book with a doorbell</a></div>
       </div>
     </div>
@@ -420,7 +435,7 @@ section{scroll-margin-top:4.5rem}
       <h2>Common questions</h2>
       <div class="faq">
         <details><summary>Will you ask for my passwords?</summary><p>No. You type in your own passwords and approve your own login prompts. I never ask for, write down, or keep them.</p></details>
-        <details><summary>Do I need to be home, and can this be done remotely?</summary><p>Yes, someone should be present, because you’ll be entering passwords and approving security prompts. Visits can be at your home or by video call, where I walk you through each step.</p></details>
+        <details><summary>Do I need to be home?</summary><p>Yes, someone should be there, because you’ll be entering passwords and approving security prompts. Every service is done in person at your home, so I can check everything on your actual devices.</p></details>
         <details><summary>How long does a visit take?</summary><p>It depends on the package and how many devices you have. I’ll give you an estimate when you book, and I’ll tell you before I start if something will take longer.</p></details>
         <details><summary>Which devices do you work on?</summary><p>Windows and Mac computers, Linux computers, iPhones and iPads, Android phones and tablets, routers, and common smart devices like cameras, doorbells, and TVs.</p></details>
         <details><summary>What if something stops working after your visit?</summary><p>Call or text me. I record your original settings before making changes, so anything can be reversed or adjusted. Questions about the work within 14 days are free.</p></details>
@@ -465,8 +480,7 @@ section{scroll-margin-top:4.5rem}
             <input id="e" name="email" type="email" autocomplete="email">
             <label for="pk">Package you’re interested in</label>
             <select id="pk" name="package">
-              <option>Not sure yet</option><option>Basic ($50)</option><option>Regular ($75)</option><option>Premium ($125)</option><option>Doorbell install ($120)</option><option>Package plus doorbell (save $15)</option><option>6-month check-up ($40)</option><option>Tech lesson ($45/hour)</option>
-            </select>
+              <option>Not sure yet</option><option>Basic ($80)</option><option>Regular ($139)</option><option>Premium ($199)</option><option>Doorbell + installation ($175)</option><option>Doorbell + installation with a package ($145)</option><option>Doorbell installation only ($85)</option><option>New computer or phone setup ($80 each)</option><option>Password manager and extra login step ($50)</option><option>6-month check-up ($50)</option><option>Tech lesson ($45/hour)</option></select>
             <label for="m">How can I help?</label>
             <textarea id="m" name="message"></textarea>
             <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
