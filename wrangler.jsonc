@@ -1,4 +1,11 @@
 {
+"observability": {
+    "logs": {
+      "enabled": true,
+      "invocation_logs": true,
+      "persist": true
+    }
+  },
   "name": "nelsoncybercare",
   "compatibility_date": "2026-11-01",
   "assets": {
