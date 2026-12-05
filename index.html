@@ -22,7 +22,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Nelson Cyber Care, home network and computer security in Lincoln, CA">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Nelson Cyber Care","url":"https://nelsoncybercare.com/","image":"https://nelsoncybercare.com/preview.png","telephone":"+1-916-663-8327","email":"nelsoncybercare@gmail.com","description":"Home network, computer, phone, and smart device security for individuals, families, and small businesses.","areaServed":[{"@type":"City","name":"Lincoln, CA"},{"@type":"AdministrativeArea","name":"Placer County, CA"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Nelson Cyber Care","url":"https://nelsoncybercare.com/","image":"https://nelsoncybercare.com/preview.png","priceRange":"$20-$199","telephone":"+1-916-663-8327","email":"nelsoncybercare@gmail.com","description":"Home network, computer, phone, and smart device security for individuals, families, and small businesses.","areaServed":[{"@type":"City","name":"Lincoln, CA"},{"@type":"AdministrativeArea","name":"Placer County, CA"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
@@ -245,6 +245,17 @@ section{scroll-margin-top:4.5rem}
 .badge{position:absolute;top:-.95rem;left:1.2rem;background:#4f46c8;color:#fff;font-weight:700;font-size:.85rem;letter-spacing:.02em;padding:.25rem .8rem;border-radius:999px;box-shadow:0 2px 8px rgba(79,70,200,.35)}
 .deal h3{margin-top:1rem}
 .deal h3:first-child{margin-top:0}
+
+/* round 3 additions */
+.trust{margin:1.25rem 0 0;color:#9fb8c8;font-size:.98rem;font-weight:700}
+.plan .meta{font-size:.98rem;color:var(--muted);margin:0 0 .9rem;line-height:1.5}
+.steps{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));margin:1.5rem 0 .5rem}
+.steps div{border:1px solid var(--line);border-radius:.6rem;padding:1.1rem 1.2rem;background:var(--surface)}
+.steps .n{display:inline-flex;align-items:center;justify-content:center;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:700;margin-bottom:.4rem}
+.steps h3{font-size:1.15rem;margin:0 0 .3rem}
+.steps p{margin:0;color:var(--muted);font-size:1rem}
+.footlinks{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin:0 0 1rem}
+.footlinks a{color:var(--brand);font-weight:700}
 </style>
 </head>
 <body>
@@ -252,11 +263,6 @@ section{scroll-margin-top:4.5rem}
 <header>
   <div class="wrap">
     <a class="logo" href="#home">Nelson Cyber Care</a>
-    <div class="search" role="search">
-      <label for="q" class="hp">Search this site</label>
-      <input id="q" type="search" placeholder="Search this site" autocomplete="off" aria-controls="results">
-      <div id="results" aria-live="polite"></div>
-    </div>
     <a class="tel" href="tel:+19166638327">Call or text 916-663-8327</a>
   </div>
 </header>
@@ -274,11 +280,12 @@ section{scroll-margin-top:4.5rem}
     <div class="orb o1"></div><div class="orb o2"></div>
     <div class="wrap hero-grid"><div class="hero-copy">
       <h1>Your Wi‑Fi, computers, and phones, locked down by someone you can trust.</h1>
-      <p class="lead">I’m Tyler Nelson, a United States Marine cyber warfare operator. I help individuals, families, and small businesses in Lincoln, CA and nearby Placer County stay safe from scams, hackers, and lost data, in plain language.</p>
+      <p class="lead">I’m Tyler Nelson, a U.S. Marine Corps Reserve member with cyber training. I help individuals, families, and small businesses in Lincoln, CA and nearby Placer County stay safe from scams, hackers, and lost data, in plain language.</p>
       <div class="actions">
         <a class="btn" href="#booking">Book a security check-up</a>
         <a class="btn alt" href="tel:+19166638327">Call 916-663-8327</a>
       </div>
+      <p class="trust">Marine Corps Reserve&nbsp;&nbsp;|&nbsp;&nbsp;Flat prices&nbsp;&nbsp;|&nbsp;&nbsp;I never ask for your passwords</p>
       </div>
       <div class="hero-art" aria-hidden="true">
         <svg class="shield" viewBox="0 0 200 220" focusable="false">
@@ -329,6 +336,7 @@ section{scroll-margin-top:4.5rem}
         <div class="plan p-basic">
           <h3>Basic</h3>
           <div class="price">$80</div>
+          <p class="meta"><strong>Best for:</strong> Wi‑Fi only<br><strong>Typical visit:</strong> about 1 to 1½ hours</p>
           <ul>
             <li>Lock down your home Wi‑Fi</li>
             <li>A separate Wi‑Fi for guests and smart devices</li>
@@ -347,6 +355,7 @@ section{scroll-margin-top:4.5rem}
           <span class="badge">Most popular</span>
           <h3>Regular</h3>
           <div class="price">$139</div>
+          <p class="meta"><strong>Best for:</strong> Wi‑Fi plus your computers<br><strong>Typical visit:</strong> about 2 to 3 hours</p>
           <ul>
             <li>Everything in Basic</li>
             <li>Up to 2 computers protected and updated</li>
@@ -367,6 +376,7 @@ section{scroll-margin-top:4.5rem}
         <div class="plan p-prem">
           <h3>Premium</h3>
           <div class="price">$199</div>
+          <p class="meta"><strong>Best for:</strong> your whole household<br><strong>Typical visit:</strong> about 3 to 4 hours</p>
           <ul>
             <li>Everything in Regular</li>
             <li>Up to 4 phones or tablets and 8 smart devices</li>
@@ -409,8 +419,8 @@ section{scroll-margin-top:4.5rem}
         <ul class="promises">
           <li>Ring doorbell included (battery model, or wired if your home has working doorbell wiring)</li>
           <li>Mounted at your front door and connected to your Wi‑Fi</li>
-          <li>Kept on your guest network, with Wi‑Fi signal at the door checked</li>
-          <li>Two-step verification set up on your Ring account</li>
+          <li>Kept on your guest Wi‑Fi, with the signal at your door checked</li>
+          <li>An extra login step set up on your Ring account</li>
           <li>Privacy and sharing settings reviewed, plus a quick app walkthrough</li>
         </ul>
         <p class="note">I don’t do new wiring or electrical work, so a wired model is only possible if your existing doorbell wiring works. I’ll check before we start. Recording and some features need a separate Ring subscription, which you choose and pay Ring directly. Please check your HOA or landlord rules first.</p>
@@ -441,6 +451,9 @@ section{scroll-margin-top:4.5rem}
         <details><summary>What if something stops working after your visit?</summary><p>Call or text me. I record your original settings before making changes, so anything can be reversed or adjusted. Questions about the work within 14 days are free.</p></details>
         <details><summary>Can you make me completely safe from hackers and scams?</summary><p>No one can promise that. What I can do is close the common doors criminals use, turn on the protections you should already have, and teach you how to spot scams. You stay safer, and you know what to watch for.</p></details>
         <details><summary>What happens to my personal information?</summary><p>I keep it confidential. I don’t browse your personal files, photos, or messages beyond what the work requires, and I don’t copy or keep them.</p></details>
+                <details><summary>How do I pay?</summary><p>Cash, check, Zelle, or card. Payment is due when the work is finished, and you’ll know the price before I start.</p></details>
+        <details><summary>What if I need to reschedule or cancel?</summary><p>No problem. You can reschedule or cancel for free with at least 24 hours’ notice. Just call or text me.</p></details>
+        <details><summary>Where do you work?</summary><p>Lincoln, CA and nearby Placer County. There’s a $10 travel fee for homes 10 or more miles from Lincoln. Not sure if I cover your address? Call or text and I’ll tell you.</p></details>
         <details><summary>What if I think I’ve already been hacked or scammed?</summary><p>Call me and I can check for common warning signs and secure your accounts. If money was taken or your identity was used, contact your bank right away and report it at ReportFraud.ftc.gov.</p></details>
       </div>
     </div>
@@ -463,10 +476,16 @@ section{scroll-margin-top:4.5rem}
     <div class="wrap">
       <h2>Book your check-up</h2>
       <p>Pick a time online, send me a message, or just call or text. I reply within one business day.</p>
+            <div class="steps">
+        <div><span class="n">1</span><h3>Pick a time</h3><p>Choose a time online, or just call or text.</p></div>
+        <div><span class="n">2</span><h3>I visit you</h3><p>I come to your home, explain each change, and you type your own passwords.</p></div>
+        <div><span class="n">3</span><h3>You’re protected</h3><p>You get a simple checklist, and questions about the work are free for 14 days.</p></div>
+      </div>
       <div class="book-grid">
         <div id="calbox">
           <h3>Choose a time</h3>
           <iframe id="cal" class="cal" title="Book an appointment with Nelson Cyber Care" loading="lazy" hidden></iframe>
+          <p class="note" id="calopenwrap" hidden>Calendar not showing? <a id="calopen" href="#" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
           <div id="calfallback" class="box"><p>Online booking is coming soon. For now, call or text <a href="tel:+19166638327">916-663-8327</a> or use the form to request a time.</p></div>
         </div>
         <div class="box">
@@ -497,6 +516,7 @@ section{scroll-margin-top:4.5rem}
 
 <footer>
   <div class="wrap">
+    <p class="footlinks"><a href="/doorbell-installation-lincoln-ca">Ring doorbell installation</a> <a href="/tech-help-for-seniors-lincoln-ca">Tech help for seniors</a> <a id="flgoogle" href="#" target="_blank" rel="noopener" hidden>Google reviews</a> <a id="flfb" href="#" target="_blank" rel="noopener" hidden>Facebook</a></p>
     <p>© <span id="yr">2026</span> Nelson Cyber Care. Tyler Nelson. Lincoln, CA.</p>
     <p>Nelson Cyber Care is an independent business and is not affiliated with or endorsed by the U.S. Marine Corps or the Department of Defense.</p>
   </div>
@@ -511,6 +531,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 if (BOOKING_URL) {
   var f = document.getElementById('cal');
   f.src = BOOKING_URL; f.hidden = false;
+  var co = document.getElementById('calopen'); co.href = BOOKING_URL.replace('?gv=true', ''); document.getElementById('calopenwrap').hidden = false;
   document.getElementById('calfallback').hidden = true;
 }
 
@@ -539,34 +560,6 @@ cf.addEventListener('submit', function (ev) {
     .catch(function () { msg.textContent = 'Something went wrong. Please call or text 916-663-8327.'; });
 });
 
-// Site search
-var idx = Array.prototype.map.call(document.querySelectorAll('main section[data-s]'), function (s) {
-  return { id: s.id, title: s.getAttribute('data-s'), text: s.textContent.replace(/\s+/g, ' ').trim() };
-});
-var q = document.getElementById('q'), box = document.getElementById('results');
-function hide() { box.style.display = 'none'; box.textContent = ''; }
-q.addEventListener('input', function () {
-  var term = q.value.trim().toLowerCase();
-  box.textContent = '';
-  if (term.length < 2) { hide(); return; }
-  var hits = 0;
-  idx.forEach(function (s) {
-    var i = s.text.toLowerCase().indexOf(term);
-    if (i === -1 && s.title.toLowerCase().indexOf(term) === -1) return;
-    hits++;
-    var a = document.createElement('a'); a.href = '#' + s.id;
-    var b = document.createElement('b'); b.textContent = s.title;
-    var sm = document.createElement('small');
-    sm.textContent = i === -1 ? '' : '…' + s.text.slice(Math.max(0, i - 40), i + 90) + '…';
-    a.appendChild(b); a.appendChild(sm);
-    a.addEventListener('click', function () { hide(); q.value = ''; });
-    box.appendChild(a);
-  });
-  if (!hits) { var n = document.createElement('p'); n.textContent = 'No matches. Try call or text 916-663-8327.'; n.style.margin = '.5rem'; box.appendChild(n); }
-  box.style.display = 'block';
-});
-q.addEventListener('keydown', function (e) { if (e.key === 'Escape') { hide(); q.value = ''; } });
-document.addEventListener('click', function (e) { if (!e.target.closest('.search')) hide(); });
 
 </script>
 <script>
@@ -620,6 +613,7 @@ document.addEventListener('click', function (e) { if (!e.target.closest('.search
   var CSV_URL    = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSdbQp44z4FfVTm049Bg4V-ahqQ6YAfiYQG9lyUrYpYyuITVHDGU3U6kg6qX-pQg14y2UInTFd9U0Kc/pub?gid=589918529&single=true&output=csv";  // paste the published CSV link of the Website tab here
   var FORM_URL   = "https://forms.gle/6MKmevFv3E2GywS38";  // optional: your Google Form link, adds a "Share your feedback" button
   var GOOGLE_URL = "https://maps.app.goo.gl/NhV2Me6V85GHrkZT8";  // optional: your Google reviews link, adds "Read all reviews on Google"
+  var FACEBOOK_URL = "";  // optional: your Facebook page link, adds a Facebook link in the footer
   var MAX_SHOWN  = 6;
 
   var list = document.getElementById('tlist'), empty = document.getElementById('tempty'),
@@ -628,6 +622,9 @@ document.addEventListener('click', function (e) { if (!e.target.closest('.search
   if (!list) return;
   if (FORM_URL) { fb.href = FORM_URL; fb.hidden = false; }
   if (GOOGLE_URL) { glink.href = GOOGLE_URL; glink.hidden = false; }
+  var flg = document.getElementById('flgoogle'), flf = document.getElementById('flfb');
+  if (GOOGLE_URL && flg) { flg.href = GOOGLE_URL; flg.hidden = false; }
+  if (FACEBOOK_URL && flf) { flf.href = FACEBOOK_URL; flf.hidden = false; }
   if (!CSV_URL) return;
 
   function parseCSV(text) {
