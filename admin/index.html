@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Dashboard | Nelson Cyber Care</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script src="/admin/admin.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="Nelson Cyber Care website">
+        <span class="brand-mark">N</span>
+        <span><strong>Nelson Cyber Care</strong><small>ADMIN CONSOLE</small></span>
+      </a>
+      <nav class="side-nav" aria-label="Dashboard sections">
+        <button class="nav-button active" data-view="content"> <span>▤</span> Content</button>
+        <button class="nav-button" data-view="pricing"><span>$</span> Pricing</button>
+        <button class="nav-button" data-view="appearance"><span>◐</span> Appearance</button>
+        <button class="nav-button" data-view="faqs"><span>?</span> FAQs</button>
+        <button class="nav-button" data-view="testimonials"><span>☆</span> Testimonials</button>
+        <button class="nav-button" data-view="preview"><span>◫</span> Preview draft</button>
+        <button class="nav-button" data-view="history"><span>↶</span> Version history</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <a href="/" target="_blank" rel="noopener">View public website ↗</a>
+        <p>Access-protected dashboard</p>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">WEBSITE MANAGEMENT</p>
+          <h1 id="view-title">Content</h1>
+        </div>
+        <div class="top-actions">
+          <span id="save-status" class="save-status">Loading…</span>
+          <button id="save-draft" class="button secondary" type="button">Save draft</button>
+          <button id="publish" class="button primary" type="button">Publish CMS version</button>
+        </div>
+      </header>
+
+      <div id="notice" class="notice" role="status" aria-live="polite"></div>
+      <div class="integration-notice">
+        <strong>Initial build:</strong> Drafts and published versions are stored securely, but your current public HTML pages are not connected to this content API yet. Changes here will not appear on the public website until the integration step is completed. Your existing booking, contact form, and Google Sheets testimonials remain untouched.
+      </div>
+
+      <section id="view-content" class="view active" aria-labelledby="view-title">
+        <div class="section-intro">
+          <h2>Business and page content</h2>
+          <p>Edit the words and contact details used by the website. Save a draft before publishing.</p>
+        </div>
+        <div id="content-fields" class="card-grid"></div>
+      </section>
+
+      <section id="view-pricing" class="view" aria-labelledby="view-title">
+        <div class="section-intro">
+          <h2>Prices and services</h2>
+          <p>These values are initialized from the prices currently shown in the source files you supplied.</p>
+        </div>
+        <div id="pricing-fields" class="card-grid"></div>
+      </section>
+
+      <section id="view-appearance" class="view" aria-labelledby="view-title">
+        <div class="section-intro">
+          <h2>Shared appearance</h2>
+          <p>Adjust the shared theme tokens. Individual pages will use these after the public-page integration is connected.</p>
+        </div>
+        <div id="appearance-fields" class="card-grid"></div>
+      </section>
+
+      <section id="view-faqs" class="view" aria-labelledby="view-title">
+        <div class="section-intro">
+          <h2>Frequently asked questions</h2>
+          <p>Manage FAQ entries for each page. Current static page FAQs remain live until the integration step.</p>
+        </div>
+        <div class="card faq-card">
+          <div class="field-row compact-row">
+            <label for="faq-page">Page</label>
+            <select id="faq-page">
+              <option value="home">Homepage</option>
+              <option value="senior">Senior Tech Help</option>
+              <option value="homeTech">Home Tech Help</option>
+              <option value="doorbell">Ring Doorbell Installation</option>
+            </select>
+          </div>
+          <div id="faq-list"></div>
+          <button id="add-faq" type="button" class="button secondary">＋ Add question</button>
+        </div>
+      </section>
+
+      <section id="view-testimonials" class="view" aria-labelledby="view-title">
+        <div class="section-intro">
+          <h2>Testimonials</h2>
+          <p>Add or edit dashboard-managed testimonials. The existing homepage Google Sheets feed remains the live source until we deliberately migrate it.</p>
+        </div>
+        <div class="card">
+          <div id="testimonial-list"></div>
+          <button id="add-testimonial" type="button" class="button secondary">＋ Add testimonial</button>
+        </div>
+      </section>
+
+      <section id="view-preview" class="view" aria-labelledby="view-title">
+        <div class="section-intro">
+          <h2>Draft preview</h2>
+          <p>A safe text preview of the current draft. It does not alter the public website.</p>
+        </div>
+        <div id="draft-preview" class="preview-frame"></div>
+      </section>
+
+      <section id="view-history" class="view" aria-labelledby="view-title">
+        <div class="section-intro">
+          <h2>Version history</h2>
+          <p>Published versions are saved as snapshots. Restoring a version copies it into the draft; it does not publish automatically.</p>
+        </div>
+        <div id="history-list" class="card history-card"></div>
+      </section>
+
+      <footer class="main-footer">Nelson Cyber Care · Admin dashboard foundation · <span id="signed-in-as">Checking access…</span></footer>
+    </main>
+  </div>
+</body>
+</html>
