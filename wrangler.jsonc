@@ -11,4 +11,13 @@
   "assets": {
     "directory": "./"
   }
+    {
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "nelsoncybercare-db",
+      "database_id": "<id from the dashboard>"
+    }
+  ]
+}
 }
