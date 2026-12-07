@@ -298,16 +298,48 @@ async function renderHistory() {
 }
 
 async function saveDraft() {
-  setBusy(true, "Saving draft…"); clearNotice();
+  setBusy(true, "Saving draft…");
+  clearNotice();
+
   try {
-    const result = await api("/api/admin/content", { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ content: state.draft }) });
-    $("#save-status").textContent = `Draft saved ${new Date(result.draftUpdatedAt).toLocaleTimeString()}`;
-    notify("Draft saved securely. The live website is not changed yet.");
-  } catch (err) { notify(err.message, true); }
-  finally { setBusy(false); }
+    const result = await api("/api/admin/content", {
+      method: "PUT",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ content: state.draft })
+    });
+
+    $("#save-status").textContent =
+      `Draft saved ${new Date(result.draftUpdatedAt).toLocaleTimeString()}`;
+
+    notify("Draft saved securely. The live website is not changed until you publish.");
+  } catch (err) {
+    notify(err.message, true);
+  } finally {
+    setBusy(false);
+  }
 }
 
-  const result = await api("/api/admin/publish", {
+async function publish() {
+  if (!confirm(
+    "Publish this CMS version?\n\n" +
+    "Supported changes will appear on the integrated public pages:\n" +
+    "• Homepage\n" +
+    "• Home Tech Help\n" +
+    "• Doorbell Installation\n\n" +
+    "Some features, including dashboard-managed testimonials and certain FAQ fields, are not connected yet."
+  )) return;
+
+  setBusy(true, "Publishing…");
+  clearNotice();
+
+  try {
+    await api("/api/admin/content", {
+      method: "PUT",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ content: state.draft })
+    });
+
+    const result = await api("/api/admin/publish", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: "{}"
@@ -319,51 +351,13 @@ async function saveDraft() {
       `CMS version ${result.publishedVersion} published successfully. Supported changes are now available to the integrated public pages.`
     );
 
-    if (state.currentView === "history") renderHistory();
-
+    if (state.currentView === "history") {
+      renderHistory();
+    }
   } catch (err) {
     notify(err.message, true);
   } finally {
     setBusy(false);
   }
 }
-
-async function loadContent() {
-  setBusy(true, "Loading content…");
-  try {
-    const result = await api("/api/admin/content");
-    state.draft = result.draft;
-    state.publishedVersion = result.publishedVersion || 0;
-    $("#signed-in-as").textContent = result.actor || "Authorized administrator";
-    buildFieldGroups($("#content-fields"), FIELD_GROUPS.content);
-    buildFieldGroups($("#appearance-fields"), FIELD_GROUPS.appearance);
-    renderPricing(); renderFaqs(); renderTestimonials(); renderPreview();
-    $("#save-status").textContent = `Published version ${state.publishedVersion}`;
-  } catch (err) {
-    notify(`${err.message}. Confirm the Cloudflare Access application, Worker settings, and D1 migration.`, true);
-    $("#signed-in-as").textContent = "Access not verified";
-  } finally { setBusy(false); }
-}
-
-async function showView(view) {
-  state.currentView = view;
-  $$(".nav-button").forEach((button) => button.classList.toggle("active", button.dataset.view === view));
-  $$(".view").forEach((section) => section.classList.toggle("active", section.id === `view-${view}`));
-  const titles = { content: "Content", pricing: "Pricing", appearance: "Appearance", faqs: "FAQs", testimonials: "Testimonials", preview: "Draft preview", history: "Version history" };
-  $("#view-title").textContent = titles[view] || "Dashboard";
-  clearNotice();
-  if (view === "pricing") renderPricing();
-  if (view === "faqs") renderFaqs();
-  if (view === "testimonials") renderTestimonials();
-  if (view === "preview") renderPreview();
-  if (view === "history") await renderHistory();
-}
-
-$$(".nav-button").forEach((button) => button.addEventListener("click", () => showView(button.dataset.view)));
-$("#save-draft").addEventListener("click", saveDraft);
-$("#publish").addEventListener("click", publish);
-$("#faq-page").addEventListener("change", renderFaqs);
-$("#add-faq").addEventListener("click", () => { const page = $("#faq-page").value; state.draft.faqs[page].push({ question: "", answer: "" }); renderFaqs(); });
-$("#add-testimonial").addEventListener("click", () => { state.draft.testimonials.managedItems.push({ name: "", rating: 5, quote: "" }); renderTestimonials(); });
-
 loadContent();
