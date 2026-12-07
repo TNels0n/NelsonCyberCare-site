@@ -10,7 +10,7 @@ const FIELD_GROUPS = {
       { path: "business.email", label: "Public email", type: "email" },
       { path: "business.serviceArea", label: "Service area", full: true },
       { path: "business.bookingUrl", label: "Booking page URL", type: "url", full: true },
-      { path: "business.contactFormEndpoint", label: "Contact form endpoint", type: "url", full: true, help: "Changing this does not change the existing form until the public-page integration is completed." }
+      { path: "business.contactFormEndpoint", label: "Contact form endpoint", type: "url", full: true, help: "Currently connected to the homepage contact form integration." }
     ]},
     { title: "Homepage wording", fields: [
       { path: "pages.home.heroTitle", label: "Hero heading", type: "textarea", full: true },
@@ -20,8 +20,6 @@ const FIELD_GROUPS = {
       { path: "pages.home.bookingIntro", label: "Booking introduction", type: "textarea", full: true }
     ]},
     { title: "Service page wording", fields: [
-      { path: "pages.senior.title", label: "Senior Tech Help heading" },
-      { path: "pages.senior.intro", label: "Senior Tech Help introduction", type: "textarea", full: true },
       { path: "pages.homeTech.title", label: "Home Tech Help heading" },
       { path: "pages.homeTech.intro", label: "Home Tech Help introduction", type: "textarea", full: true },
       { path: "pages.doorbell.title", label: "Doorbell page heading" },
@@ -309,17 +307,25 @@ async function saveDraft() {
   finally { setBusy(false); }
 }
 
-async function publish() {
-  if (!confirm("Publish this CMS version? The current public HTML pages are not connected yet, so this will save a published snapshot but will not change the visible website.")) return;
-  setBusy(true, "Publishing…"); clearNotice();
-  try {
-    await api("/api/admin/content", { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ content: state.draft }) });
-    const result = await api("/api/admin/publish", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
+  const result = await api("/api/admin/publish", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: "{}"
+    });
+
     state.publishedVersion = result.publishedVersion;
-    notify(`CMS version ${result.publishedVersion} published and added to version history. Public-page integration is still pending.`);
+
+    notify(
+      `CMS version ${result.publishedVersion} published successfully. Supported changes are now available to the integrated public pages.`
+    );
+
     if (state.currentView === "history") renderHistory();
-  } catch (err) { notify(err.message, true); }
-  finally { setBusy(false); }
+
+  } catch (err) {
+    notify(err.message, true);
+  } finally {
+    setBusy(false);
+  }
 }
 
 async function loadContent() {
