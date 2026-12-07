@@ -1,4 +1,6 @@
+
 .assetsignore
+wrangler.json
 wrangler.jsonc
 README.md
 .git
@@ -7,3 +9,7 @@ node_modules
 .wrangler
 .env*
 .dev.vars*
+src/
+migrations/
+package.json
+package-lock.json
