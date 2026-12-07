@@ -671,5 +671,286 @@ cf.addEventListener('submit', function (ev) {
   }).catch(function () { /* leave the placeholder in place */ });
 })();
 </script>
+  
+<script>
+// Nelson Cyber Care CMS integration
+// Updates editable homepage content while preserving the existing design.
+(function () {
+  'use strict';
+
+  var API_URL = '/api/site-content';
+
+  function setText(element, value) {
+    if (element && typeof value === 'string') {
+      element.textContent = value;
+    }
+  }
+
+  function setPrice(element, value, suffix) {
+    if (element && Number.isFinite(Number(value))) {
+      element.textContent = '$' + Number(value) + (suffix || '');
+    }
+  }
+
+  function validUrl(value, allowedPrefix) {
+    if (typeof value !== 'string' || !value.startsWith(allowedPrefix)) {
+      return false;
+    }
+    try {
+      return new URL(value).protocol === 'https:';
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function updateFaq(container, items) {
+    if (!container || !Array.isArray(items)) return;
+
+    var fragment = document.createDocumentFragment();
+
+    items.forEach(function (item) {
+      if (!item || typeof item.question !== 'string' ||
+          typeof item.answer !== 'string') return;
+
+      var details = document.createElement('details');
+      var summary = document.createElement('summary');
+      var answer = document.createElement('p');
+
+      summary.textContent = item.question;
+      answer.textContent = item.answer;
+
+      details.appendChild(summary);
+      details.appendChild(answer);
+      fragment.appendChild(details);
+    });
+
+    container.replaceChildren(fragment);
+  }
+
+  function applyContent(data) {
+    if (!data || data.schemaVersion !== 1) return;
+
+    var business = data.business || {};
+    var theme = data.theme || {};
+    var pages = data.pages || {};
+    var home = pages.home || {};
+    var pricing = data.pricing || {};
+
+    // Business contact information
+    document.querySelectorAll('a[href^="tel:"]').forEach(function (link) {
+      if (business.phone) {
+        var digits = business.phone.replace(/\D/g, '');
+        if (digits) {
+          link.href = 'tel:' + (digits.length === 10 ? '+1' : '+') + digits;
+        }
+      }
+
+      if (business.phone && link.classList.contains('tel')) {
+        link.textContent = 'Call or text ' + business.phone;
+      }
+    });
+
+    // Homepage hero
+    setText(document.querySelector('.hero h1'), home.heroTitle);
+    setText(document.querySelector('.hero p.lead'), home.heroLead);
+
+    // About section
+    var about = document.querySelector('#pane-about .wrap.about');
+    if (about) {
+      setText(about.querySelector('h2'), home.aboutHeading);
+
+      var aboutContainer = about.querySelector('div');
+      if (aboutContainer && typeof home.aboutCopy === 'string') {
+        aboutContainer.querySelectorAll('p').forEach(function (p) {
+          p.remove();
+        });
+
+        home.aboutCopy.split(/\n\s*\n/).forEach(function (paragraph) {
+          if (!paragraph.trim()) return;
+          var p = document.createElement('p');
+          p.textContent = paragraph.trim();
+          aboutContainer.appendChild(p);
+        });
+      }
+    }
+
+    // Booking introduction
+    var bookingHeading = document.querySelector('#booking h2');
+    if (bookingHeading) {
+      var bookingIntro = bookingHeading.nextElementSibling;
+      setText(bookingIntro, home.bookingIntro);
+    }
+
+    // Booking calendar
+    if (validUrl(business.bookingUrl, 'https://calendar.google.com/')) {
+      var calendar = document.getElementById('cal');
+      var calendarLink = document.getElementById('calopen');
+
+      if (calendar) {
+        calendar.src = business.bookingUrl;
+        calendar.hidden = false;
+      }
+
+      if (calendarLink) {
+        calendarLink.href = business.bookingUrl.replace('?gv=true', '');
+      }
+
+      var calendarWrap = document.getElementById('calopenwrap');
+      var fallback = document.getElementById('calfallback');
+
+      if (calendarWrap) calendarWrap.hidden = false;
+      if (fallback) fallback.hidden = true;
+    }
+
+    // Contact form
+    if (validUrl(business.contactFormEndpoint, 'https://formspree.io/')) {
+      var form = document.getElementById('cf');
+      if (form) form.action = business.contactFormEndpoint;
+    }
+
+    // Email address
+    document.querySelectorAll('a[href^="mailto:"]').forEach(function (link) {
+      if (business.email) {
+        var subject = link.href.split('?')[1];
+        link.href = 'mailto:' + business.email +
+          (subject ? '?' + subject : '');
+
+        if (link.textContent.indexOf('@') !== -1) {
+          link.textContent = business.email;
+        }
+      }
+    });
+
+    // Package prices
+    if (Array.isArray(pricing.packages)) {
+      var packageElements = document.querySelectorAll('.plans .plan');
+
+      pricing.packages.forEach(function (item, index) {
+        var plan = packageElements[index];
+        if (!plan || !item) return;
+
+        setText(plan.querySelector('h3'), item.name);
+        setPrice(plan.querySelector('.price'), item.price);
+      });
+    }
+
+    // Add-on prices
+    var addonSections = document.querySelectorAll('.addons');
+
+    if (Array.isArray(pricing.addOns) && addonSections[0]) {
+      var addonPrices = addonSections[0].querySelectorAll('dd');
+
+      pricing.addOns.forEach(function (item, index) {
+        setPrice(addonPrices[index], item.price, ' each');
+      });
+    }
+
+    // Other service prices
+    if (Array.isArray(pricing.services) && addonSections[1]) {
+      var servicePrices = addonSections[1].querySelectorAll('dd');
+
+      pricing.services.forEach(function (item, index) {
+        var suffix = item.name &&
+          item.name.toLowerCase().indexOf('per hour') !== -1
+          ? ' per hour' : '';
+
+        setPrice(servicePrices[index], item.price, suffix);
+      });
+    }
+
+    // Travel fee
+    if (Number.isFinite(Number(pricing.travelFee)) &&
+        Number.isFinite(Number(pricing.travelMiles))) {
+      var travelNote = document.querySelector('#packages > .wrap > .note');
+
+      setText(
+        travelNote,
+        'All visits are in person at your home. Travel fee: $' +
+        Number(pricing.travelFee) + ' for homes ' +
+        Number(pricing.travelMiles) +
+        ' or more miles from Lincoln, CA.'
+      );
+    }
+
+    // Ring doorbell prices
+    if (pricing.doorbell) {
+      var doorbellPrices = document.querySelectorAll('#doorbell .deal .price');
+
+      setPrice(doorbellPrices[0], pricing.doorbell.withDoorbell);
+      setPrice(doorbellPrices[1], pricing.doorbell.packageBundle);
+      setPrice(doorbellPrices[2], pricing.doorbell.installationOnly);
+    }
+
+    // Frequently asked questions
+    if (data.faqs) {
+      updateFaq(
+        document.querySelector('#pane-faq .faq'),
+        data.faqs.home
+      );
+    }
+
+    // Theme colors
+    var root = document.documentElement;
+    var colorProperties = {
+      background: '--bg',
+      surface: '--surface',
+      ink: '--ink',
+      muted: '--muted',
+      brand: '--brand',
+      accent: '--accent'
+    };
+
+    Object.keys(colorProperties).forEach(function (key) {
+      var value = theme[key];
+
+      if (typeof value === 'string' &&
+          /^#[0-9a-fA-F]{6}$/.test(value)) {
+        root.style.setProperty(colorProperties[key], value);
+      }
+    });
+
+    // Font family
+    var allowedFonts = [
+      'Atkinson Hyperlegible',
+      'Arial',
+      'Verdana',
+      'Tahoma'
+    ];
+
+    if (allowedFonts.indexOf(theme.fontFamily) !== -1) {
+      document.body.style.fontFamily =
+        '"' + theme.fontFamily + '", Verdana, Tahoma, sans-serif';
+    }
+
+    // Optional animation setting
+    root.dataset.cyberAnimations =
+      theme.cyberAnimations === false ? 'false' : 'true';
+
+    var animationStyle = document.getElementById('cms-animation-settings');
+
+    if (!animationStyle) {
+      animationStyle = document.createElement('style');
+      animationStyle.id = 'cms-animation-settings';
+      document.head.appendChild(animationStyle);
+    }
+
+    animationStyle.textContent =
+      theme.cyberAnimations === false
+        ? '*{animation:none!important;transition:none!important;scroll-behavior:auto!important}'
+        : '';
+  }
+
+  fetch(API_URL, { cache: 'no-store' })
+    .then(function (response) {
+      if (!response.ok) throw new Error('CMS request failed');
+      return response.json();
+    })
+    .then(applyContent)
+    .catch(function (error) {
+      console.warn('CMS content unavailable; using original homepage content.', error);
+    });
+})();
+</script>
+
 </body>
 </html>
