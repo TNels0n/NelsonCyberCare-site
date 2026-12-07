@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
-  <script>
+<script>
   document.documentElement.dataset.theme = "light";
 </script>
 <style>
@@ -212,7 +212,6 @@ section{scroll-margin-top:4.5rem}
   .tabs a{font-size:1rem}
 }
 
-
 /* Testimonials from the feedback sheet */
 .tlist{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));margin-bottom:1rem}
 .tlist figure.quote{margin:0;max-width:none;padding:1.1rem 1.2rem;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:.6rem;background:var(--surface)}
@@ -284,8 +283,8 @@ section.page li{margin-bottom:.55rem}
 <main>
   <section class="band page">
     <div class="wrap">
-      <h1>Home tech help in Lincoln, CA</h1>
-      <p class="lead">I’m Tyler Nelson, a U.S. Marine Corps Reserve member with cyber training. I help neighbors of every age, and the family members who worry about them, stay safe and comfortable with their devices. Patient, plain language, in person.</p>
+      <h1 id="home-tech-title">Home tech help in Lincoln, CA</h1>
+      <p class="lead" id="home-tech-intro">I’m Tyler Nelson, a U.S. Marine Corps Reserve member with cyber training. I help neighbors of every age, and the family members who worry about them, stay safe and comfortable with their devices. Patient, plain language, in person.</p>
       <div class="actions"><a class="btn" href="/#booking">Book a visit</a><a class="btn alt" href="tel:+19166638327">Call or text 916-663-8327</a></div>
     </div>
   </section>
@@ -294,9 +293,9 @@ section.page li{margin-bottom:.55rem}
       <h2>What I can help with</h2>
       <ul>
         <li>Make your home Wi‑Fi safer</li>
-        <li>Set up a new computer or phone ($80 each)</li>
-        <li>Password manager setup, plus an extra login step on your accounts ($50)</li>
-        <li>One-on-one tech lessons on phones, email, scams, and everyday tech ($45 per hour)</li>
+        <li>Set up a new computer or phone (<span id="home-tech-new-device-price">$80</span> each)</li>
+        <li>Password manager setup, plus an extra login step on your accounts (<span id="home-tech-password-price">$50</span>)</li>
+        <li>One-on-one tech lessons on phones, email, scams, and everyday tech (<span id="home-tech-lesson-price">$45</span> per hour)</li>
         <li>Tips for spotting scam calls, texts, and emails</li>
       </ul>
     </div>
@@ -305,11 +304,11 @@ section.page li{margin-bottom:.55rem}
     <div class="wrap">
       <h2>Packages</h2>
       <div class="prices">
-        <div><h3>Basic</h3><div class="price">$80</div><p>Lock down your home Wi‑Fi, with a separate guest Wi‑Fi.</p></div>
-        <div><h3>Regular</h3><div class="price">$139</div><p>Everything in Basic, plus up to 2 computers protected and updated. Our most popular.</p></div>
-        <div><h3>Premium</h3><div class="price">$199</div><p>Everything in Regular, plus up to 4 phones or tablets and 8 smart devices.</p></div>
+        <div><h3>Basic</h3><div class="price" id="home-tech-basic-price">$80</div><p>Lock down your home Wi‑Fi, with a separate guest Wi‑Fi.</p></div>
+        <div><h3>Regular</h3><div class="price" id="home-tech-regular-price">$139</div><p>Everything in Basic, plus up to 2 computers protected and updated. Our most popular.</p></div>
+        <div><h3>Premium</h3><div class="price" id="home-tech-premium-price">$199</div><p>Everything in Regular, plus up to 4 phones or tablets and 8 smart devices.</p></div>
       </div>
-      <p class="note">Every visit is in person. There’s a $10 travel fee for homes 10 or more miles from Lincoln, CA.</p>
+      <p class="note" id="home-tech-travel-note">Every visit is in person. There’s a $10 travel fee for homes 10 or more miles from Lincoln, CA.</p>
     </div>
   </section>
   <section class="page">
@@ -343,5 +342,131 @@ section.page li{margin-bottom:.55rem}
     <p>Nelson Cyber Care is an independent business and is not affiliated with or endorsed by the U.S. Marine Corps or the Department of Defense.</p>
   </div>
 </footer>
+<script>
+(async function connectHomeTechCMS() {
+  try {
+    const response = await fetch("/api/site-content", { cache: "no-store" });
+    if (!response.ok) throw new Error("CMS request failed: " + response.status);
+
+    const content = await response.json();
+    if (content.schemaVersion !== 1) throw new Error("Unsupported CMS content version.");
+
+    function setText(id, value) {
+      const element = document.getElementById(id);
+      if (element && value !== undefined && value !== null) {
+        element.textContent = String(value);
+      }
+    }
+
+    function money(value) {
+      const amount = Number(value);
+      if (!Number.isFinite(amount)) return null;
+      return new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+        maximumFractionDigits: 2
+      }).format(amount);
+    }
+
+    const page = content.pages?.homeTech;
+    if (page) {
+      if (page.title) {
+        setText("home-tech-title", page.title);
+        document.title = page.title + " | Nelson Cyber Care";
+        const ogTitle = document.querySelector('meta[property="og:title"]');
+        if (ogTitle) ogTitle.content = page.title + " | Nelson Cyber Care";
+      }
+      if (page.intro) {
+        setText("home-tech-intro", page.intro);
+        const description = document.querySelector('meta[name="description"]');
+        if (description) description.content = page.intro;
+        const ogDescription = document.querySelector('meta[property="og:description"]');
+        if (ogDescription) ogDescription.content = page.intro;
+      }
+    }
+
+    const packageElements = {
+      basic: "home-tech-basic-price",
+      regular: "home-tech-regular-price",
+      premium: "home-tech-premium-price"
+    };
+    for (const item of content.pricing?.packages || []) {
+      const id = packageElements[item.key];
+      const formatted = money(item.price);
+      if (id && formatted) setText(id, formatted);
+    }
+
+    const serviceElements = {
+      "New computer or phone setup": "home-tech-new-device-price",
+      "Password manager and extra login step": "home-tech-password-price",
+      "Tech lesson (per hour)": "home-tech-lesson-price"
+    };
+    for (const service of content.pricing?.services || []) {
+      const id = serviceElements[service.name];
+      const formatted = money(service.price);
+      if (id && formatted) setText(id, formatted);
+    }
+
+    const travelFee = money(content.pricing?.travelFee);
+    const travelMiles = Number(content.pricing?.travelMiles);
+    if (travelFee && Number.isFinite(travelMiles) && travelMiles >= 0) {
+      setText(
+        "home-tech-travel-note",
+        `Every visit is in person. There’s a ${travelFee} travel fee for homes ${travelMiles} or more miles from Lincoln, CA.`
+      );
+    }
+
+    const theme = content.theme || {};
+    const root = document.documentElement;
+    const colorProperties = {
+      background: "--bg",
+      surface: "--surface",
+      ink: "--ink",
+      muted: "--muted",
+      brand: "--brand",
+      accent: "--accent"
+    };
+    for (const [key, property] of Object.entries(colorProperties)) {
+      const value = theme[key];
+      if (typeof value === "string" && /^#[0-9a-fA-F]{6}$/.test(value)) {
+        root.style.setProperty(property, value);
+      }
+    }
+
+    const allowedFonts = ["Atkinson Hyperlegible", "Arial", "Verdana", "Tahoma"];
+    if (allowedFonts.includes(theme.fontFamily)) {
+      document.body.style.fontFamily =
+        `"${theme.fontFamily}", Verdana, Tahoma, sans-serif`;
+    }
+
+    let animationStyle = document.getElementById("cms-animation-settings");
+    if (theme.cyberAnimations === false) {
+      if (!animationStyle) {
+        animationStyle = document.createElement("style");
+        animationStyle.id = "cms-animation-settings";
+        document.head.appendChild(animationStyle);
+      }
+      animationStyle.textContent = `
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      `;
+    } else if (animationStyle) {
+      animationStyle.remove();
+    }
+
+    console.log("Home Tech Help CMS integration loaded.");
+  } catch (error) {
+    console.warn(
+      "Home Tech Help CMS integration failed. Original page content remains active.",
+      error
+    );
+  }
+})();
+</script>
 </body>
 </html>
