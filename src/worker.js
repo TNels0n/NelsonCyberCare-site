@@ -31,16 +31,22 @@ function getJwks(issuer) {
 
 async function authenticateAdmin(request, env) {
   const issuer = String(env.ACCESS_TEAM_DOMAIN || "").replace(/\/$/, "");
-  const expectedEmail = String(env.ADMIN_EMAIL || "").trim().toLowerCase();
-  const audienceValues = String(env.ACCESS_AUD || "")
-    .split(",")
-    .map((value) => value.trim())
-    .filter(Boolean);
-  const token = request.headers.get("cf-access-jwt-assertion");
 
-  if (!issuer || !expectedEmail || audienceValues.length === 0 || !token) {
-    return null;
-  }
+const allowedEmails = String(env.ADMIN_EMAILS || "")
+  .split(",")
+  .map((email) => email.trim().toLowerCase())
+  .filter(Boolean);
+
+const audienceValues = String(env.ACCESS_AUD || "")
+  .split(",")
+  .map((value) => value.trim())
+  .filter(Boolean);
+
+const token = request.headers.get("cf-access-jwt-assertion");
+
+if (!issuer || allowedEmails.length === 0 || audienceValues.length === 0 || !token) {
+  return null;
+}
 
   try {
     const issuerUrl = new URL(issuer);
