@@ -22,6 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<script>document.documentElement.dataset.theme = "light";</script>
 <style>
 :root{
   --bg:#f5f8fa; --surface:#ffffff; --ink:#14232f; --muted:#455a69;
@@ -209,7 +210,6 @@ section{scroll-margin-top:4.5rem}
   .tabs a{font-size:1rem}
 }
 
-
 /* Testimonials from the feedback sheet */
 .tlist{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));margin-bottom:1rem}
 .tlist figure.quote{margin:0;max-width:none;padding:1.1rem 1.2rem;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:.6rem;background:var(--surface)}
@@ -262,6 +262,7 @@ section.page{padding:2.5rem 0}
 section.page ul{padding-left:1.2rem;max-width:62ch}
 section.page li{margin-bottom:.55rem}
 .faq{margin-top:1rem}
+
 </style>
 </head>
 <body>
@@ -281,8 +282,8 @@ section.page li{margin-bottom:.55rem}
 <main>
   <section class="band page">
     <div class="wrap">
-      <h1>Ring doorbell installation in Lincoln, CA</h1>
-      <p class="lead">I install your Ring doorbell and set it up so it protects your home instead of opening a door for hackers. In person, at your home, for a flat price.</p>
+      <h1 id="doorbell-title">Ring doorbell installation in Lincoln, CA</h1>
+      <p class="lead" id="doorbell-intro">I install your Ring doorbell and set it up so it protects your home instead of opening a door for hackers. In person, at your home, for a flat price.</p>
       <div class="actions"><a class="btn" href="/#booking">Book a visit</a><a class="btn alt" href="tel:+19166638327">Call or text 916-663-8327</a></div>
     </div>
   </section>
@@ -302,11 +303,11 @@ section.page li{margin-bottom:.55rem}
     <div class="wrap">
       <h2>Prices</h2>
       <div class="prices">
-        <div><h3>Doorbell + installation</h3><div class="price">$175</div><p>The doorbell and everything above.</p></div>
-        <div><h3>Bundled with any package</h3><div class="price">$145</div><p>Save $30 when you add it to Basic, Regular, or Premium.</p></div>
-        <div><h3>Installation only</h3><div class="price">$85</div><p>Already have a doorbell? I’ll install and secure it.</p></div>
+        <div><h3>Doorbell + installation</h3><div class="price" id="doorbell-with-price">$175</div><p>The doorbell and everything above.</p></div>
+        <div><h3>Bundled with any package</h3><div class="price" id="doorbell-bundle-price">$145</div><p>Save $30 when you add it to Basic, Regular, or Premium.</p></div>
+        <div><h3>Installation only</h3><div class="price" id="doorbell-install-price">$85</div><p>Already have a doorbell? I’ll install and secure it.</p></div>
       </div>
-      <p class="note">There’s a $10 travel fee for homes 10 or more miles from Lincoln, CA.</p>
+      <p class="note" id="doorbell-travel-note">There’s a $10 travel fee for homes 10 or more miles from Lincoln, CA.</p>
     </div>
   </section>
   <section class="page">
@@ -340,5 +341,92 @@ section.page li{margin-bottom:.55rem}
     <p>Nelson Cyber Care is an independent business and is not affiliated with or endorsed by the U.S. Marine Corps or the Department of Defense.</p>
   </div>
 </footer>
+<script>
+(async function connectDoorbellCMS() {
+  try {
+    const response = await fetch("/api/site-content", { cache: "no-store" });
+    if (!response.ok) throw new Error("CMS request failed: " + response.status);
+    const content = await response.json();
+    if (content.schemaVersion !== 1) throw new Error("Unsupported CMS content version.");
+
+    function setText(id, value) {
+      const element = document.getElementById(id);
+      if (element && value !== undefined && value !== null) element.textContent = String(value);
+    }
+    function money(value) {
+      const amount = Number(value);
+      if (!Number.isFinite(amount)) return null;
+      return new Intl.NumberFormat("en-US", {
+        style: "currency", currency: "USD", maximumFractionDigits: 2
+      }).format(amount);
+    }
+
+    const page = content.pages?.doorbell;
+    if (page) {
+      if (page.title) {
+        setText("doorbell-title", page.title);
+        document.title = page.title + " | Nelson Cyber Care";
+        const ogTitle = document.querySelector('meta[property="og:title"]');
+        if (ogTitle) ogTitle.content = page.title + " | Nelson Cyber Care";
+      }
+      if (page.intro) {
+        setText("doorbell-intro", page.intro);
+        const description = document.querySelector('meta[name="description"]');
+        if (description) description.content = page.intro;
+        const ogDescription = document.querySelector('meta[property="og:description"]');
+        if (ogDescription) ogDescription.content = page.intro;
+      }
+    }
+
+    const pricing = content.pricing?.doorbell || {};
+    const withPrice = money(pricing.withDoorbell);
+    const bundlePrice = money(pricing.packageBundle);
+    const installPrice = money(pricing.installationOnly);
+    if (withPrice) setText("doorbell-with-price", withPrice);
+    if (bundlePrice) setText("doorbell-bundle-price", bundlePrice);
+    if (installPrice) setText("doorbell-install-price", installPrice);
+
+    const travelFee = money(content.pricing?.travelFee);
+    const travelMiles = Number(content.pricing?.travelMiles);
+    if (travelFee && Number.isFinite(travelMiles) && travelMiles >= 0) {
+      setText("doorbell-travel-note", `There’s a ${travelFee} travel fee for homes ${travelMiles} or more miles from Lincoln, CA.`);
+    }
+
+    const theme = content.theme || {};
+    const root = document.documentElement;
+    const colorProperties = {
+      background: "--bg", surface: "--surface", ink: "--ink",
+      muted: "--muted", brand: "--brand", accent: "--accent"
+    };
+    for (const [key, property] of Object.entries(colorProperties)) {
+      const value = theme[key];
+      if (typeof value === "string" && /^#[0-9a-fA-F]{6}$/.test(value)) {
+        root.style.setProperty(property, value);
+      }
+    }
+
+    const allowedFonts = ["Atkinson Hyperlegible", "Arial", "Verdana", "Tahoma"];
+    if (allowedFonts.includes(theme.fontFamily)) {
+      document.body.style.fontFamily = `"${theme.fontFamily}", Verdana, Tahoma, sans-serif`;
+    }
+
+    let animationStyle = document.getElementById("cms-animation-settings");
+    if (theme.cyberAnimations === false) {
+      if (!animationStyle) {
+        animationStyle = document.createElement("style");
+        animationStyle.id = "cms-animation-settings";
+        document.head.appendChild(animationStyle);
+      }
+      animationStyle.textContent = `*, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }`;
+    } else if (animationStyle) {
+      animationStyle.remove();
+    }
+
+    console.log("Doorbell Installation CMS integration loaded.");
+  } catch (error) {
+    console.warn("Doorbell Installation CMS integration failed. Original page content remains active.", error);
+  }
+})();
+</script>
 </body>
 </html>
