@@ -58,8 +58,8 @@ if (!issuer || allowedEmails.length === 0 || audienceValues.length === 0 || !tok
     });
 
     const email = String(payload.email || "").trim().toLowerCase();
-    if (!email || email !== expectedEmail) return null;
-    return email;
+if (!email || !allowedEmails.includes(email)) return null;
+return email;
   } catch {
     return null;
   }
