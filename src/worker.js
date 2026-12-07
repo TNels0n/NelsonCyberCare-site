@@ -211,17 +211,13 @@ function addAdminHeaders(response) {
 
 async function serveAdminAsset(request, env) {
   if (!env.ASSETS) return error("Static asset binding is not configured.", 503);
-  if (request.method !== "GET" && request.method !== "HEAD") return error("Method not allowed.", 405);
-
-  const assetUrl = new URL(request.url);
-  if (assetUrl.pathname === "/admin" || assetUrl.pathname === "/admin/") {
-    assetUrl.pathname = "/admin/index.html";
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return error("Method not allowed.", 405);
   }
-  const assetRequest = new Request(assetUrl.toString(), request);
-  const response = await env.ASSETS.fetch(assetRequest);
+
+  const response = await env.ASSETS.fetch(request);
   return addAdminHeaders(response);
 }
-
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
