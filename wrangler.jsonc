@@ -1,23 +1,32 @@
+
 {
-"observability": {
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "nelsoncybercare",
+  "main": "./src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "observability": {
     "logs": {
       "enabled": true,
       "invocation_logs": true,
       "persist": true
     }
   },
-  "name": "nelsoncybercare",
-  "compatibility_date": "2026-11-01",
   "assets": {
-    "directory": "./"
-  }
-    {
+    "directory": "./",
+    "binding": "ASSETS",
+    "run_worker_first": ["/admin*", "/api/admin*"]
+  },
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "nelsoncybercare-db",
-      "database_id": "<id from the dashboard>"
+      "database_name": "nelsoncybercare-cms",
+      "database_id": "c4fbbd8e-dfaf-443d-9de2-79772746aee6",
+      "migrations_dir": "migrations"
     }
-  ]
-}
+  ],
+  "vars": {
+    "ADMIN_EMAIL": "REPLACE_WITH_YOUR_CLOUDFLARE_ACCESS_EMAIL",
+    "ACCESS_TEAM_DOMAIN": "https://empty-unit-7466.cloudflareaccess.com",
+    "ACCESS_AUD": "a8f01db9ed8569da2a31626f81e572a4333ca1de7b98fcd1006c15a642286d39,d8890296164cd7b6ae45d4f989edc85cd1813a3caa83181ab41cab929721740d"
+  }
 }
