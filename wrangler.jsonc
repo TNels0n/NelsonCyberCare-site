@@ -1,4 +1,3 @@
-
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "nelsoncybercare",
@@ -14,7 +13,7 @@
   "assets": {
     "directory": "./",
     "binding": "ASSETS",
-    "run_worker_first": ["/admin*", "/api/admin*"]
+    "run_worker_first": ["/admin*", "/api/*"]
   },
   "d1_databases": [
     {
