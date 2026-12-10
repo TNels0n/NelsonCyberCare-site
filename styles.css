@@ -28,8 +28,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperl
 
 header{border-bottom:1px solid var(--line);background:var(--surface)}
 header .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:center;justify-content:space-between;padding-top:.9rem;padding-bottom:.9rem}
-.logo{font-weight:700;font-size:1.25rem;color:var(--brand);text-decoration:none}
-.logo::before{content:"";display:inline-block;width:.75rem;height:.75rem;margin-right:.6rem;transform:rotate(45deg);border-radius:2px;background:linear-gradient(135deg,hsl(var(--h) 95% 60%),hsl(calc(var(--h) + 60) 95% 65%));box-shadow:0 0 10px hsl(var(--h) 95% 60% / .7)}
+.logo{display:inline-flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.25rem;color:var(--brand);text-decoration:none}
+.logo::before{content:"";display:inline-block;width:2.15rem;height:2.15rem;flex-shrink:0;border-radius:.45rem;background:url("/favicon.svg") center / contain no-repeat;box-shadow:0 2px 10px hsl(var(--h) 95% 50% / .25)}
 header a.tel{color:var(--ink);font-weight:700;text-decoration:none}
 
 .tabs{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
@@ -73,7 +73,7 @@ a:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,text
   .hero .o2{animation-delay:-28s}
 }
 .hero .wrap{position:relative;z-index:1;width:100%}
-.hero-grid{display:grid;gap:2.5rem;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center}
+.hero-grid{display:grid;gap:2.5rem;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center}
 @media (max-width:52rem){.hero-grid{grid-template-columns:1fr}}
 .hero h1{color:#fff}
 .hero p.lead{font-size:1.3rem;color:#b9d0dc}
@@ -83,7 +83,7 @@ a:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,text
 .hero a:focus-visible{outline-color:#fff}
 .trust{margin:1.25rem 0 0;color:#9fb8c8;font-size:.98rem;font-weight:700}
 
-.shield{display:block;width:100%;max-width:12rem;margin:0 auto;filter:drop-shadow(0 0 14px hsl(var(--h) 95% 60% / .55))}
+.shield{display:block;width:100%;max-width:21rem;margin:0 auto;filter:drop-shadow(0 0 18px hsl(var(--h) 95% 60% / .6))}
 .sh-line{fill:hsl(var(--h) 90% 55% / .14);stroke:hsl(var(--h) 95% 66%);stroke-width:4;stroke-linejoin:round}
 .sh-check{fill:none;stroke:hsl(var(--h) 95% 72%);stroke-width:8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:90;stroke-dashoffset:90;animation:draw 2.4s .6s ease forwards}
 .sh-ring{fill:none;stroke:hsl(calc(var(--h) + 50) 90% 66% / .75);stroke-width:2;stroke-dasharray:6 10;transform-origin:100px 110px;animation:spin 30s linear infinite}
@@ -203,7 +203,7 @@ footer{padding:2rem 0;color:var(--muted);font-size:1rem;border-top:1px solid var
   .hero .actions{flex-direction:column;align-items:stretch}
   .hero .actions .btn{flex:none;min-height:5rem;font-size:1.4rem}
   .term{display:none}
-  .shield{max-width:7.5rem}
+  .shield{max-width:12rem}
   .tabs .wrap{gap:.15rem;padding-left:.35rem;padding-right:.35rem}
   .tabs a{padding:.4rem .1rem;font-size:.86rem}
 }
