@@ -31,6 +31,8 @@
 </head>
 <body>
 
+<div id="cms-announcement" class="site-banner brand" hidden></div>
+
 <header>
   <div class="wrap">
     <a class="logo" href="#home">Nelson Cyber Care</a>
@@ -55,7 +57,7 @@
         <a class="btn" href="#booking">Book a security check-up</a>
         <a class="btn alt" href="tel:+19166638327">Call 916-663-8327</a>
       </div>
-      <p class="trust">Marine Corps Reserve&nbsp;&nbsp;|&nbsp;&nbsp;Flat prices&nbsp;&nbsp;|&nbsp;&nbsp;I never ask for your passwords</p>
+      <p class="trust" id="hero-trust">Marine Corps Reserve&nbsp;&nbsp;|&nbsp;&nbsp;Flat prices&nbsp;&nbsp;|&nbsp;&nbsp;I never ask for your passwords</p>
       </div>
       <div class="hero-art" aria-hidden="true">
         <svg class="shield" viewBox="0 0 200 220" focusable="false">
@@ -63,7 +65,7 @@
           <path class="sh-line" d="M100 28 L158 50 V108 C158 148 132 174 100 190 C68 174 42 148 42 108 V50 Z"/>
           <path class="sh-check" d="M74 108 L94 128 L128 88"/>
         </svg>
-        <div class="term">
+        <div class="term" id="hero-term">
           <span>$ secure --home-network</span>
           <span class="ok">[ ok ] router locked down</span>
           <span class="ok">[ ok ] guest Wi‑Fi created</span>
@@ -105,12 +107,12 @@
         <div class="plan p-basic" data-package="basic">
           <h3>Basic</h3>
           <div class="price">$80</div>
-          <p class="meta"><strong>Best for:</strong> Wi‑Fi only<br><strong>Typical visit:</strong> about 1 to 1½ hours</p>
-          <ul>
+          <p class="meta"><strong>Best for:</strong> <span class="pkg-best">Wi‑Fi only</span><br><strong>Typical visit:</strong> <span class="pkg-time">about 1 to 1½ hours</span></p>
+          <ul class="pkg-bullets">
             <li>Lock down your home Wi‑Fi</li>
             <li>A separate Wi‑Fi for guests and smart devices</li>
           </ul>
-          <details class="more"><summary>See everything included</summary><ul>
+          <details class="more"><summary>See everything included</summary><ul class="pkg-details">
             <li>Change the router’s password so only you can control it</li>
             <li>Update the router so known security problems are fixed</li>
             <li>Set the strongest Wi‑Fi protection and a strong Wi‑Fi password</li>
@@ -124,13 +126,13 @@
           <span class="badge">Most popular</span>
           <h3>Regular</h3>
           <div class="price">$139</div>
-          <p class="meta"><strong>Best for:</strong> Wi‑Fi plus your computers<br><strong>Typical visit:</strong> about 2 to 3 hours</p>
-          <ul>
+          <p class="meta"><strong>Best for:</strong> <span class="pkg-best">Wi‑Fi plus your computers</span><br><strong>Typical visit:</strong> <span class="pkg-time">about 2 to 3 hours</span></p>
+          <ul class="pkg-bullets">
             <li>Everything in Basic</li>
             <li>Up to 2 computers protected and updated</li>
             <li>Files locked so no one can read them if a computer is lost or stolen</li>
           </ul>
-          <details class="more"><summary>See everything included</summary><ul>
+          <details class="more"><summary>See everything included</summary><ul class="pkg-details">
             <li>Install all updates, and set them to install on their own from now on</li>
             <li>Make sure the built-in virus protection is turned on and working</li>
             <li>Set up a separate everyday account, so a virus can’t take over the whole computer</li>
@@ -145,13 +147,13 @@
         <div class="plan p-prem" data-package="premium">
           <h3>Premium</h3>
           <div class="price">$199</div>
-          <p class="meta"><strong>Best for:</strong> your whole household<br><strong>Typical visit:</strong> about 3 to 4 hours</p>
-          <ul>
+          <p class="meta"><strong>Best for:</strong> <span class="pkg-best">your whole household</span><br><strong>Typical visit:</strong> <span class="pkg-time">about 3 to 4 hours</span></p>
+          <ul class="pkg-bullets">
             <li>Everything in Regular</li>
             <li>Up to 4 phones or tablets and 8 smart devices</li>
             <li>An extra login step on your most important accounts</li>
           </ul>
-          <details class="more"><summary>See everything included</summary><ul>
+          <details class="more"><summary>See everything included</summary><ul class="pkg-details">
             <li>Update your phones and tablets and set a strong lock</li>
             <li>Check which apps can see your camera, microphone, and location, and turn off any that shouldn’t</li>
             <li>Remove apps or settings you don’t recognize</li>
@@ -164,17 +166,17 @@
       <div class="addons" id="addon-list">
         <h3>Add to any package</h3>
         <dl>
-          <dt>Extra smart device (camera, doorbell, TV, and similar)</dt><dd data-addon="smart">$20 each</dd>
-          <dt>Extra phone, tablet, or computer</dt><dd data-addon="device">$40 each</dd>
+          <dt>Extra smart device (camera, doorbell, TV, and similar)</dt><dd>$20 each</dd>
+          <dt>Extra phone, tablet, or computer</dt><dd>$40 each</dd>
         </dl>
       </div>
       <div class="addons" id="service-list">
         <h3>Other services</h3>
         <dl>
-          <dt>Set up a new computer or phone</dt><dd data-service="new-device">$80 each</dd>
-          <dt>Password manager setup, plus an extra login step on your accounts</dt><dd data-service="password-manager">$50</dd>
-          <dt>6-month check-up (for past clients)</dt><dd data-service="checkup">$50</dd>
-          <dt>One-on-one tech lesson (phones, email, scams, and everyday tech)</dt><dd data-service="lesson">$45 per hour</dd>
+          <dt>Set up a new computer or phone</dt><dd>$80 each</dd>
+          <dt>Password manager setup, plus an extra login step on your accounts</dt><dd>$50</dd>
+          <dt>6-month check-up (for past clients)</dt><dd>$50</dd>
+          <dt>One-on-one tech lesson (phones, email, scams, and everyday tech)</dt><dd>$45 per hour</dd>
         </dl>
       </div>
       <p class="note" id="home-travel-note">All visits are in person at your home. Travel fee: $10 for homes 10 or more miles from Lincoln, CA.</p>
@@ -231,7 +233,7 @@
   <section id="expect" class="band" data-s="What to expect" data-tab-section="faq">
     <div class="wrap">
       <h2>What to expect</h2>
-      <ul class="promises">
+      <ul class="promises" id="expect-list">
         <li>I will never ask you for your passwords. You type them in yourself.</li>
         <li>I explain every change in plain language, and I leave you a simple checklist.</li>
         <li>I back up your important files before I change anything.</li>
@@ -245,7 +247,7 @@
     <div class="wrap">
       <h2>Book your check-up</h2>
       <p>Pick a time online, send me a message, or just call or text. I reply within one business day.</p>
-      <div class="steps">
+      <div class="steps" id="booking-steps">
         <div><span class="n">1</span><h3>Pick a time</h3><p>Choose a time online, or just call or text.</p></div>
         <div><span class="n">2</span><h3>I visit you</h3><p>I come to your home, explain each change, and you type your own passwords.</p></div>
         <div><span class="n">3</span><h3>You’re protected</h3><p>You get a simple checklist, and questions about the work are free for 14 days.</p></div>
@@ -277,16 +279,16 @@
             <label for="pk">Package you’re interested in</label>
             <select id="pk" name="package">
               <option>Not sure yet</option>
-              <option data-pkg="basic">Basic ($80)</option>
-              <option data-pkg="regular">Regular ($139)</option>
-              <option data-pkg="premium">Premium ($199)</option>
-              <option data-doorbell="withDoorbell">Doorbell + installation ($175)</option>
-              <option data-doorbell="packageBundle">Doorbell + installation with a package ($145)</option>
-              <option data-doorbell="installationOnly">Doorbell installation only ($85)</option>
-              <option data-service="new-device">New computer or phone setup ($80 each)</option>
-              <option data-service="password-manager">Password manager and extra login step ($50)</option>
-              <option data-service="checkup">6-month check-up ($50)</option>
-              <option data-service="lesson">Tech lesson ($45/hour)</option>
+              <option>Basic ($80)</option>
+              <option>Regular ($139)</option>
+              <option>Premium ($199)</option>
+              <option>Doorbell + installation ($175)</option>
+              <option>Doorbell + installation with a package ($145)</option>
+              <option>Doorbell installation only ($85)</option>
+              <option>New computer or phone setup ($80 each)</option>
+              <option>Password manager and extra login step ($50)</option>
+              <option>6-month check-up ($50)</option>
+              <option>Tech lesson ($45/hour)</option>
             </select>
             <label for="m">How can I help?</label>
             <textarea id="m" name="message"></textarea>
@@ -303,16 +305,14 @@
 
 <footer>
   <div class="wrap">
-    <p class="footlinks"><a href="/doorbell-installation-lincoln-ca">Ring doorbell installation</a> <a href="/home-tech-help-lincoln-ca">Home tech help</a> <a id="flgoogle" href="#" target="_blank" rel="noopener" hidden>Google reviews</a> <a id="flfb" href="#" target="_blank" rel="noopener" hidden>Facebook</a></p>
-    <p>© <span id="yr">2026</span> Nelson Cyber Care. Tyler Nelson. Lincoln, CA.</p>
-    <p>Nelson Cyber Care is an independent business and is not affiliated with or endorsed by the U.S. Marine Corps or the Department of Defense.</p>
+    <p class="footlinks" id="footlinks"><a href="/doorbell-installation-lincoln-ca">Ring doorbell installation</a> <a href="/home-tech-help-lincoln-ca">Home tech help</a> <a id="flgoogle" href="#" target="_blank" rel="noopener" hidden>Google reviews</a> <a id="flfb" href="#" target="_blank" rel="noopener" hidden>Facebook</a></p>
+    <p id="footer-copy">© <span id="yr">2026</span> Nelson Cyber Care. Tyler Nelson. Lincoln, CA.</p>
+    <p id="footer-disclaimer">Nelson Cyber Care is an independent business and is not affiliated with or endorsed by the U.S. Marine Corps or the Department of Defense.</p>
   </div>
 </footer>
 
 <script>
-// 1) Google Calendar appointment schedule
 var BOOKING_URL = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2_1FjM5yVhm6fd9FENfe5Lv7NrwHH4R0P5DwNzAmJ6MmynjAkqhkUmscg21gQEQPvdGPUbUwVG?gv=true";
-
 document.getElementById('yr').textContent = new Date().getFullYear();
 
 if (BOOKING_URL) {
@@ -324,19 +324,15 @@ if (BOOKING_URL) {
   document.getElementById('calfallback').hidden = true;
 }
 
-// Photo fallback: show initials if photo is missing
 document.querySelectorAll('.photo').forEach(function (ph) {
   ph.addEventListener('error', function () {
     var d = document.createElement('div');
-    d.className = 'photo photo-ph';
-    d.setAttribute('role', 'img');
-    d.setAttribute('aria-label', 'Tyler Nelson');
-    d.textContent = 'TN';
+    d.className = 'photo photo-ph'; d.setAttribute('role', 'img');
+    d.setAttribute('aria-label', 'Tyler Nelson'); d.textContent = 'TN';
     ph.replaceWith(d);
   });
 });
 
-// Contact form validation and submission
 var cf = document.getElementById('cf'),
     msg = document.getElementById('fmsg'),
     submitBtn = document.getElementById('cf-submit'),
@@ -346,14 +342,12 @@ var cf = document.getElementById('cf'),
 cf.addEventListener('submit', function (ev) {
   ev.preventDefault();
   msg.className = '';
-
   if (!phoneInput.value.trim() && !emailInput.value.trim()) {
     msg.className = 'err';
     msg.textContent = 'Please enter a phone number or email address so I can reply.';
     phoneInput.focus();
     return;
   }
-
   if (cf.action.indexOf('YOUR_FORM_ID') !== -1) {
     msg.className = 'err';
     msg.textContent = 'The form isn’t switched on yet. Please call or text 916-663-8327.';
@@ -364,30 +358,31 @@ cf.addEventListener('submit', function (ev) {
   submitBtn.textContent = 'Sending…';
   msg.textContent = '';
 
+  var payload = {
+    name: document.getElementById('n').value,
+    phone: phoneInput.value,
+    email: emailInput.value,
+    package: document.getElementById('pk').value,
+    message: document.getElementById('m').value,
+    gotcha: (cf.querySelector('input[name="_gotcha"]') || {}).value || ''
+  };
+  fetch('/api/inquiry', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(payload)
+  }).catch(function () {});
+
   fetch(cf.action, { method: 'POST', body: new FormData(cf), headers: { Accept: 'application/json' } })
     .then(function (r) {
-      if (r.ok) {
-        cf.reset();
-        msg.className = 'ok';
-        msg.textContent = 'Thank you! I’ll reply within one business day.';
-      } else {
-        msg.className = 'err';
-        msg.textContent = 'Something went wrong. Please call or text 916-663-8327.';
-      }
+      if (r.ok) { cf.reset(); msg.className = 'ok'; msg.textContent = 'Thank you! I’ll reply within one business day.'; }
+      else { msg.className = 'err'; msg.textContent = 'Something went wrong. Please call or text 916-663-8327.'; }
     })
-    .catch(function () {
-      msg.className = 'err';
-      msg.textContent = 'Something went wrong. Please call or text 916-663-8327.';
-    })
-    .finally(function () {
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Send message';
-    });
+    .catch(function () { msg.className = 'err'; msg.textContent = 'Something went wrong. Please call or text 916-663-8327.'; })
+    .finally(function () { submitBtn.disabled = false; submitBtn.textContent = 'Send message'; });
 });
 </script>
 
 <script>
-// Continuous scroll navigation + active tab highlight
 (function () {
   var links = document.querySelectorAll('.tabs a[data-tab]');
   var sections = document.querySelectorAll('section[data-tab-section]');
@@ -395,11 +390,8 @@ cf.addEventListener('submit', function (ev) {
 
   function setActive(tabName) {
     links.forEach(function (link) {
-      if (link.getAttribute('data-tab') === tabName) {
-        link.setAttribute('aria-current', 'page');
-      } else {
-        link.removeAttribute('aria-current');
-      }
+      if (link.getAttribute('data-tab') === tabName) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
     });
   }
 
@@ -433,47 +425,22 @@ cf.addEventListener('submit', function (ev) {
         }
       });
     }, { rootMargin: '-25% 0px -60% 0px', threshold: 0 });
-
     sections.forEach(function (sec) { observer.observe(sec); });
-
     window.addEventListener('scroll', function () {
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
-        setActive('booking');
-      }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) setActive('booking');
     }, { passive: true });
-  }
-
-  if (location.hash) {
-    var initialId = '';
-    try { initialId = decodeURIComponent(location.hash.slice(1)); } catch (err) {}
-    var initialTarget = initialId ? document.getElementById(initialId === 'book' ? 'booking' : initialId) : null;
-    if (initialTarget) {
-      var initialTab = initialTarget.getAttribute('data-tab-section');
-      if (initialTab) setActive(initialTab);
-    }
   }
 })();
 </script>
 
 <script>
-// Testimonials: reads the "Website" tab of the feedback sheet (published as CSV).
 (function () {
-  var CSV_URL    = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSdbQp44z4FfVTm049Bg4V-ahqQ6YAfiYQG9lyUrYpYyuITVHDGU3U6kg6qX-pQg14y2UInTFd9U0Kc/pub?gid=589918529&single=true&output=csv";
-  var FORM_URL   = "https://forms.gle/6MKmevFv3E2GywS38";
-  var GOOGLE_URL = "https://maps.app.goo.gl/NhV2Me6V85GHrkZT8";
-  var FACEBOOK_URL = "";
-  var MAX_SHOWN  = 6;
-
-  var list = document.getElementById('tlist'), empty = document.getElementById('tempty'),
-      note = document.getElementById('tnote'), glink = document.getElementById('glink'),
-      fb = document.getElementById('fblink');
-  if (!list) return;
-  if (FORM_URL) { fb.href = FORM_URL; fb.hidden = false; }
-  if (GOOGLE_URL) { glink.href = GOOGLE_URL; glink.hidden = false; }
-  var flg = document.getElementById('flgoogle'), flf = document.getElementById('flfb');
-  if (GOOGLE_URL && flg) { flg.href = GOOGLE_URL; flg.hidden = false; }
-  if (FACEBOOK_URL && flf) { flf.href = FACEBOOK_URL; flf.hidden = false; }
-  if (!CSV_URL) return;
+  'use strict';
+  var DEFAULT_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSdbQp44z4FfVTm049Bg4V-ahqQ6YAfiYQG9lyUrYpYyuITVHDGU3U6kg6qX-pQg14y2UInTFd9U0Kc/pub?gid=589918529&single=true&output=csv";
+  var DEFAULT_FORM = "https://forms.gle/6MKmevFv3E2GywS38";
+  var DEFAULT_GOOGLE = "https://maps.app.goo.gl/NhV2Me6V85GHrkZT8";
+  var MAX_SHOWN = 6;
+  var sheetItemsCache = null;
 
   function parseCSV(text) {
     var rows = [], row = [], f = '', q = false, i, c;
@@ -491,7 +458,7 @@ cf.addEventListener('submit', function (ev) {
     return rows;
   }
 
-  function card(name, rating, text) {
+  function makeReviewCard(name, rating, text) {
     var fig = document.createElement('figure'); fig.className = 'quote';
     var n = parseInt(rating, 10);
     if (n >= 1 && n <= 5) {
@@ -501,128 +468,137 @@ cf.addEventListener('submit', function (ev) {
       fig.appendChild(s);
     }
     var bq = document.createElement('blockquote'), p = document.createElement('p');
-    p.textContent = '\u201C' + text.trim() + '\u201D'; bq.appendChild(p); fig.appendChild(bq);
-    if (name && name.trim()) {
-      var cap = document.createElement('figcaption'); cap.textContent = '\u2014 ' + name.trim(); fig.appendChild(cap);
+    p.textContent = '\u201C' + String(text || '').trim() + '\u201D'; bq.appendChild(p); fig.appendChild(bq);
+    if (name && String(name).trim()) {
+      var cap = document.createElement('figcaption'); cap.textContent = '\u2014 ' + String(name).trim(); fig.appendChild(cap);
     }
     return fig;
   }
 
-  fetch(CSV_URL).then(function (r) { return r.ok ? r.text() : Promise.reject(); }).then(function (t) {
-    var rows = parseCSV(t); rows.shift();
-    var items = rows.filter(function (r) { return r.length >= 3 && r[2] && r[2].trim(); });
-    items.reverse();
-    items = items.slice(0, MAX_SHOWN);
-    if (!items.length) return;
-    items.forEach(function (r) { list.appendChild(card(r[0], r[1], r[2])); });
-    empty.hidden = true; note.hidden = false;
-  }).catch(function () {});
-})();
-</script>
+  function renderTestimonials(data) {
+    var links = (data && data.links) || {};
+    var tConf = (data && data.testimonials) || {};
+    var mode = tConf.mode || 'sheets';
+    var csvUrl = links.testimonialsCsvUrl !== undefined ? links.testimonialsCsvUrl : DEFAULT_CSV;
+    var formUrl = links.feedbackFormUrl !== undefined ? links.feedbackFormUrl : DEFAULT_FORM;
+    var googleUrl = links.googleReviewsUrl !== undefined ? links.googleReviewsUrl : DEFAULT_GOOGLE;
+    var fbUrl = links.facebookUrl || '';
 
-<script>
-// Nelson Cyber Care CMS integration
-(function () {
-  'use strict';
+    var list = document.getElementById('tlist'), empty = document.getElementById('tempty'),
+        note = document.getElementById('tnote'), glink = document.getElementById('glink'),
+        fb = document.getElementById('fblink'), flg = document.getElementById('flgoogle'),
+        flf = document.getElementById('flfb');
 
-  var API_URL = '/api/site-content';
+    if (fb) { fb.href = formUrl || '#'; fb.hidden = !formUrl; }
+    if (glink) { glink.href = googleUrl || '#'; glink.hidden = !googleUrl; }
+    if (flg) { flg.href = googleUrl || '#'; flg.hidden = !googleUrl; }
+    if (flf) { flf.href = fbUrl || '#'; flf.hidden = !fbUrl; }
 
-  function setText(element, value) {
-    if (element && typeof value === 'string') {
-      element.textContent = value;
+    var managed = (tConf.managedItems || []).filter(function (i) { return i && i.visible !== false && i.quote && i.quote.trim(); });
+
+    function draw(sheetRows) {
+      if (!list) return;
+      var combined = [];
+      if (mode === 'managed') combined = managed;
+      else if (mode === 'combined') combined = managed.concat(sheetRows || []);
+      else combined = sheetRows || [];
+
+      combined = combined.slice(0, MAX_SHOWN);
+      list.replaceChildren();
+      if (!combined.length) {
+        if (empty) empty.hidden = false;
+        if (note) note.hidden = true;
+        return;
+      }
+      combined.forEach(function (item) { list.appendChild(makeReviewCard(item.name, item.rating, item.quote)); });
+      if (empty) empty.hidden = true;
+      if (note) note.hidden = false;
+    }
+
+    if (mode === 'managed' || !csvUrl) {
+      draw([]);
+    } else if (sheetItemsCache !== null) {
+      draw(sheetItemsCache);
+    } else {
+      fetch(csvUrl).then(function (r) { return r.ok ? r.text() : Promise.reject(); }).then(function (t) {
+        var rows = parseCSV(t); rows.shift();
+        sheetItemsCache = rows
+          .filter(function (r) { return r.length >= 3 && r[2] && r[2].trim(); })
+          .reverse()
+          .map(function (r) { return { name: r[0], rating: r[1], quote: r[2] }; });
+        draw(sheetItemsCache);
+      }).catch(function () { draw([]); });
     }
   }
+
+  function setText(el, val) { if (el && typeof val === 'string') el.textContent = val; }
 
   function formatMoney(value) {
     var amount = Number(value);
     if (!Number.isFinite(amount)) return null;
     return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD',
-      maximumFractionDigits: 2,
-      minimumFractionDigits: amount % 1 === 0 ? 0 : 2
+      style: 'currency', currency: 'USD',
+      maximumFractionDigits: 2, minimumFractionDigits: amount % 1 === 0 ? 0 : 2
     }).format(amount);
-  }
-
-  function setPrice(element, value, suffix) {
-    var formatted = formatMoney(value);
-    if (element && formatted) {
-      element.textContent = formatted + (suffix || '');
-    }
   }
 
   function validUrl(value, allowedPrefix) {
     if (typeof value !== 'string' || !value.startsWith(allowedPrefix)) return false;
-    try {
-      return new URL(value).protocol === 'https:';
-    } catch (error) {
-      return false;
-    }
-  }
-
-  function updateFaq(container, items) {
-    if (!container || !Array.isArray(items)) return;
-    var fragment = document.createDocumentFragment();
-    items.forEach(function (item) {
-      if (!item || typeof item.question !== 'string' || typeof item.answer !== 'string') return;
-      var details = document.createElement('details');
-      var summary = document.createElement('summary');
-      var answer = document.createElement('p');
-      summary.textContent = item.question;
-      answer.textContent = item.answer;
-      details.appendChild(summary);
-      details.appendChild(answer);
-      fragment.appendChild(details);
-    });
-    container.replaceChildren(fragment);
-  }
-
-  function findServiceKey(name) {
-    var lower = String(name || '').toLowerCase();
-    if (lower.indexOf('new computer') !== -1 || lower.indexOf('new phone') !== -1) return 'new-device';
-    if (lower.indexOf('password') !== -1) return 'password-manager';
-    if (lower.indexOf('check-up') !== -1 || lower.indexOf('checkup') !== -1) return 'checkup';
-    if (lower.indexOf('lesson') !== -1) return 'lesson';
-    return null;
-  }
-
-  function findAddonKey(name) {
-    var lower = String(name || '').toLowerCase();
-    if (lower.indexOf('smart') !== -1) return 'smart';
-    if (lower.indexOf('phone') !== -1 || lower.indexOf('tablet') !== -1 || lower.indexOf('computer') !== -1) return 'device';
-    return null;
+    try { return new URL(value).protocol === 'https:'; } catch (e) { return false; }
   }
 
   function applyContent(data) {
     if (!data || data.schemaVersion !== 1) return;
-
     var business = data.business || {};
     var theme = data.theme || {};
     var pages = data.pages || {};
     var home = pages.home || {};
     var pricing = data.pricing || {};
-    var select = document.getElementById('pk');
 
-    // Business contact information
+    var banner = document.getElementById('cms-announcement');
+    var ann = data.announcement || {};
+    if (banner) {
+      if (ann.enabled && ann.text) {
+        banner.className = 'site-banner ' + (['brand', 'accent', 'alert'].indexOf(ann.style) !== -1 ? ann.style : 'brand');
+        var wrap = document.createElement('div'); wrap.className = 'wrap';
+        var span = document.createElement('span'); span.textContent = ann.text;
+        wrap.appendChild(span);
+        if (ann.linkText && ann.linkUrl && (ann.linkUrl.startsWith('#') || ann.linkUrl.startsWith('/') || ann.linkUrl.startsWith('https://'))) {
+          var a = document.createElement('a'); a.className = 'banner-link';
+          a.href = ann.linkUrl; a.textContent = ann.linkText;
+          wrap.appendChild(a);
+        }
+        banner.replaceChildren(wrap);
+        banner.hidden = false;
+      } else {
+        banner.hidden = true;
+      }
+    }
+
+    if (business.name) setText(document.querySelector('.logo'), business.name);
+
     document.querySelectorAll('a[href^="tel:"]').forEach(function (link) {
       if (business.phone) {
         var digits = business.phone.replace(/\D/g, '');
-        if (digits) {
-          link.href = 'tel:' + (digits.length === 10 ? '+1' : '+') + digits;
-        }
-        if (link.classList.contains('tel')) {
-          link.textContent = 'Call or text ' + business.phone;
-        } else if (link.textContent.indexOf('Call ') !== -1) {
-          link.textContent = 'Call ' + business.phone;
-        }
+        if (digits) link.href = 'tel:' + (digits.length === 10 ? '+1' : '+') + digits;
+        if (link.classList.contains('tel')) link.textContent = 'Call or text ' + business.phone;
+        else if (link.textContent.indexOf('Call ') !== -1) link.textContent = 'Call ' + business.phone;
       }
     });
 
-    // Homepage hero
+    if (home.seoTitle) document.title = home.seoTitle;
+    if (home.seoDescription) {
+      var metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.content = home.seoDescription;
+    }
+
     setText(document.querySelector('.hero h1'), home.heroTitle);
     setText(document.querySelector('.hero p.lead'), home.heroLead);
+    setText(document.getElementById('hero-trust'), home.trustBar);
 
-    // About section
+    var term = document.getElementById('hero-term');
+    if (term) term.hidden = theme.showTerminal === false;
+
     var about = document.querySelector('#about .wrap.about');
     if (about) {
       setText(about.querySelector('h2'), home.aboutHeading);
@@ -638,24 +614,50 @@ cf.addEventListener('submit', function (ev) {
       }
     }
 
-    // Booking introduction & calendar
-    var bookingHeading = document.querySelector('#booking h2');
-    if (bookingHeading) {
-      setText(bookingHeading.nextElementSibling, home.bookingIntro);
+    if (Array.isArray(home.steps) && home.steps.length) {
+      var stepsEl = document.getElementById('booking-steps');
+      if (stepsEl) {
+        var frag = document.createDocumentFragment();
+        home.steps.forEach(function (st, i) {
+          var d = document.createElement('div');
+          var n = document.createElement('span'); n.className = 'n'; n.textContent = String(i + 1);
+          var h = document.createElement('h3'); h.textContent = st.title || '';
+          var p = document.createElement('p'); p.textContent = st.text || '';
+          d.append(n, h, p);
+          frag.appendChild(d);
+        });
+        stepsEl.replaceChildren(frag);
+      }
     }
+
+    if (Array.isArray(home.expectItems) && home.expectItems.length) {
+      var expEl = document.getElementById('expect-list');
+      if (expEl) {
+        var fragExp = document.createDocumentFragment();
+        home.expectItems.forEach(function (txt) {
+          if (!txt || !String(txt).trim()) return;
+          var li = document.createElement('li'); li.textContent = txt;
+          fragExp.appendChild(li);
+        });
+        if (fragExp.childNodes.length) expEl.replaceChildren(fragExp);
+      }
+    }
+
+    var bookingHeading = document.querySelector('#booking h2');
+    if (bookingHeading) setText(bookingHeading.nextElementSibling, home.bookingIntro);
 
     if (validUrl(business.bookingUrl, 'https://calendar.google.com/')) {
       var calendar = document.getElementById('cal');
       var calendarLink = document.getElementById('calopen');
-      if (calendar) { calendar.src = business.bookingUrl; calendar.hidden = false; }
-      if (calendarLink) { calendarLink.href = business.bookingUrl.replace('?gv=true', ''); }
+      if (calendar && calendar.src !== business.bookingUrl) calendar.src = business.bookingUrl;
+      if (calendar) calendar.hidden = false;
+      if (calendarLink) calendarLink.href = business.bookingUrl.replace('?gv=true', '');
       var calendarWrap = document.getElementById('calopenwrap');
       var fallback = document.getElementById('calfallback');
       if (calendarWrap) calendarWrap.hidden = false;
       if (fallback) fallback.hidden = true;
     }
 
-    // Contact form & email
     if (validUrl(business.contactFormEndpoint, 'https://formspree.io/')) {
       var form = document.getElementById('cf');
       if (form) form.action = business.contactFormEndpoint;
@@ -669,73 +671,91 @@ cf.addEventListener('submit', function (ev) {
       }
     });
 
-    // Package prices (matched by key, falling back to index)
     if (Array.isArray(pricing.packages)) {
       var planList = document.querySelectorAll('.plans .plan');
       pricing.packages.forEach(function (item, index) {
-        if (!item) return;
-        var plan = item.key
-          ? document.querySelector('.plans .plan[data-package="' + item.key + '"]')
-          : planList[index];
-        if (!plan) plan = planList[index];
-        if (plan) {
-          setText(plan.querySelector('h3'), item.name);
-          setPrice(plan.querySelector('.price'), item.price);
+        var plan = (item.key ? document.querySelector('.plans .plan[data-package="' + item.key + '"]') : null) || planList[index];
+        if (!plan || !item) return;
+
+        setText(plan.querySelector('h3'), item.name);
+        var priceEl = plan.querySelector('.price');
+        if (priceEl && formatMoney(item.price)) priceEl.textContent = formatMoney(item.price);
+
+        if (item.bestFor) setText(plan.querySelector('.pkg-best'), item.bestFor);
+        if (item.typicalVisit) setText(plan.querySelector('.pkg-time'), item.typicalVisit);
+
+        var badge = plan.querySelector('.badge');
+        if (item.badgeText && item.badgeText.trim()) {
+          if (!badge) {
+            badge = document.createElement('span');
+            badge.className = 'badge';
+            plan.prepend(badge);
+          }
+          badge.textContent = item.badgeText.trim();
+          plan.classList.add('feat');
+        } else if (badge) {
+          badge.remove();
+          plan.classList.remove('feat');
         }
-        if (select && item.key) {
-          var opt = select.querySelector('option[data-pkg="' + item.key + '"]');
-          var pkgMoney = formatMoney(item.price);
-          if (opt && pkgMoney) {
-            var label = (item.name || opt.textContent.split(' (')[0]) + ' (' + pkgMoney + ')';
-            opt.textContent = label;
-            opt.value = label;
+
+        if (Array.isArray(item.bullets) && item.bullets.length) {
+          var ul = plan.querySelector('.pkg-bullets');
+          if (ul) {
+            var f1 = document.createDocumentFragment();
+            item.bullets.forEach(function (b) {
+              if (!b || !String(b).trim()) return;
+              var li = document.createElement('li'); li.textContent = b;
+              f1.appendChild(li);
+            });
+            if (f1.childNodes.length) ul.replaceChildren(f1);
+          }
+        }
+
+        if (Array.isArray(item.details) && item.details.length) {
+          var dUl = plan.querySelector('.pkg-details');
+          if (dUl) {
+            var f2 = document.createDocumentFragment();
+            item.details.forEach(function (d) {
+              if (!d || !String(d).trim()) return;
+              var li = document.createElement('li'); li.textContent = d;
+              f2.appendChild(li);
+            });
+            if (f2.childNodes.length) dUl.replaceChildren(f2);
           }
         }
       });
     }
 
-    // Add-on prices
     if (Array.isArray(pricing.addOns)) {
-      var addonElements = document.querySelectorAll('#addon-list dd');
-      pricing.addOns.forEach(function (item, index) {
-        if (!item) return;
-        var key = findAddonKey(item.name);
-        var el = key ? document.querySelector('#addon-list dd[data-addon="' + key + '"]') : addonElements[index];
-        setPrice(el || addonElements[index], item.price, ' each');
-      });
+      var addonDl = document.querySelector('#addon-list dl');
+      if (addonDl) {
+        var fA = document.createDocumentFragment();
+        pricing.addOns.forEach(function (item) {
+          if (!item || !item.name) return;
+          var dt = document.createElement('dt'); dt.textContent = item.name;
+          var dd = document.createElement('dd'); dd.textContent = (formatMoney(item.price) || '$0') + ' each';
+          fA.append(dt, dd);
+        });
+        if (fA.childNodes.length) addonDl.replaceChildren(fA);
+      }
     }
 
-    // Other service prices + booking select options
     if (Array.isArray(pricing.services)) {
-      var serviceElements = document.querySelectorAll('#service-list dd');
-      var serviceLabels = {
-        'new-device': 'New computer or phone setup',
-        'password-manager': 'Password manager and extra login step',
-        'checkup': '6-month check-up',
-        'lesson': 'Tech lesson'
-      };
-      pricing.services.forEach(function (item, index) {
-        if (!item) return;
-        var key = findServiceKey(item.name);
-        var el = key ? document.querySelector('#service-list dd[data-service="' + key + '"]') : serviceElements[index];
-        var isHourly = item.name && item.name.toLowerCase().indexOf('per hour') !== -1;
-        var isEach = key === 'new-device';
-        setPrice(el || serviceElements[index], item.price, isHourly ? ' per hour' : (isEach ? ' each' : ''));
-
-        if (select && key) {
-          var opt = select.querySelector('option[data-service="' + key + '"]');
-          var svcMoney = formatMoney(item.price);
-          if (opt && svcMoney) {
-            var suffix = isHourly ? '/hour' : (isEach ? ' each' : '');
-            var label = serviceLabels[key] + ' (' + svcMoney + suffix + ')';
-            opt.textContent = label;
-            opt.value = label;
-          }
-        }
-      });
+      var svcDl = document.querySelector('#service-list dl');
+      if (svcDl) {
+        var fS = document.createDocumentFragment();
+        pricing.services.forEach(function (item) {
+          if (!item || !item.name) return;
+          var lower = item.name.toLowerCase();
+          var suffix = lower.indexOf('per hour') !== -1 ? ' per hour' : (lower.indexOf('new ') !== -1 ? ' each' : '');
+          var dt = document.createElement('dt'); dt.textContent = item.name;
+          var dd = document.createElement('dd'); dd.textContent = (formatMoney(item.price) || '$0') + suffix;
+          fS.append(dt, dd);
+        });
+        if (fS.childNodes.length) svcDl.replaceChildren(fS);
+      }
     }
 
-    // Travel fee
     if (Number.isFinite(Number(pricing.travelFee)) && Number.isFinite(Number(pricing.travelMiles))) {
       setText(
         document.getElementById('home-travel-note'),
@@ -745,11 +765,13 @@ cf.addEventListener('submit', function (ev) {
       );
     }
 
-    // Ring doorbell prices + dynamic savings + booking select options
     if (pricing.doorbell) {
-      setPrice(document.getElementById('doorbell-with-price'), pricing.doorbell.withDoorbell);
-      setPrice(document.getElementById('doorbell-bundle-price'), pricing.doorbell.packageBundle);
-      setPrice(document.getElementById('doorbell-install-price'), pricing.doorbell.installationOnly);
+      var dbWith = formatMoney(pricing.doorbell.withDoorbell);
+      var dbBundle = formatMoney(pricing.doorbell.packageBundle);
+      var dbInst = formatMoney(pricing.doorbell.installationOnly);
+      if (dbWith) setText(document.getElementById('doorbell-with-price'), dbWith);
+      if (dbBundle) setText(document.getElementById('doorbell-bundle-price'), dbBundle);
+      if (dbInst) setText(document.getElementById('doorbell-install-price'), dbInst);
 
       var withAmt = Number(pricing.doorbell.withDoorbell);
       var bundleAmt = Number(pricing.doorbell.packageBundle);
@@ -758,70 +780,110 @@ cf.addEventListener('submit', function (ev) {
         setText(document.getElementById('doorbell-bundle-save'), 'save ' + saveFormatted);
         setText(document.getElementById('doorbell-bundle-desc'), 'Add it to Basic, Regular, or Premium and take ' + saveFormatted + ' off.');
       }
+    }
 
-      if (select) {
-        var dbMap = {
-          withDoorbell: 'Doorbell + installation',
-          packageBundle: 'Doorbell + installation with a package',
-          installationOnly: 'Doorbell installation only'
-        };
-        Object.keys(dbMap).forEach(function (k) {
-          var opt = select.querySelector('option[data-doorbell="' + k + '"]');
-          var dbMoney = formatMoney(pricing.doorbell[k]);
-          if (opt && dbMoney) {
-            var label = dbMap[k] + ' (' + dbMoney + ')';
-            opt.textContent = label;
-            opt.value = label;
-          }
+    var select = document.getElementById('pk');
+    if (select) {
+      var prevVal = select.value;
+      var optFrag = document.createDocumentFragment();
+      var first = document.createElement('option'); first.textContent = 'Not sure yet'; optFrag.appendChild(first);
+      (pricing.packages || []).forEach(function (pkg) {
+        var o = document.createElement('option');
+        o.textContent = pkg.name + ' (' + (formatMoney(pkg.price) || '') + ')';
+        optFrag.appendChild(o);
+      });
+      if (pricing.doorbell) {
+        [
+          ['Doorbell + installation', pricing.doorbell.withDoorbell],
+          ['Doorbell + installation with a package', pricing.doorbell.packageBundle],
+          ['Doorbell installation only', pricing.doorbell.installationOnly]
+        ].forEach(function (pair) {
+          var o = document.createElement('option');
+          o.textContent = pair[0] + ' (' + (formatMoney(pair[1]) || '') + ')';
+          optFrag.appendChild(o);
         });
       }
+      (pricing.services || []).forEach(function (svc) {
+        var o = document.createElement('option');
+        o.textContent = svc.name + ' (' + (formatMoney(svc.price) || '') + ')';
+        optFrag.appendChild(o);
+      });
+      select.replaceChildren(optFrag);
+      if ([].some.call(select.options, function (o) { return o.value === prevVal; })) select.value = prevVal;
     }
 
-    // Frequently asked questions
-    if (data.faqs) {
-      updateFaq(document.querySelector('#faq .faq'), data.faqs.home);
+    if (data.faqs && Array.isArray(data.faqs.home)) {
+      var faqEl = document.querySelector('#faq .faq');
+      if (faqEl) {
+        var fFaq = document.createDocumentFragment();
+        data.faqs.home.forEach(function (item) {
+          if (!item || !item.question || !item.answer) return;
+          var det = document.createElement('details');
+          var sum = document.createElement('summary'); sum.textContent = item.question;
+          var p = document.createElement('p'); p.textContent = item.answer;
+          det.append(sum, p);
+          fFaq.appendChild(det);
+        });
+        if (fFaq.childNodes.length) faqEl.replaceChildren(fFaq);
+      }
     }
 
-    // Theme colors & typography
+    if (data.footer) {
+      setText(document.getElementById('footer-copy'), data.footer.copyright);
+      setText(document.getElementById('footer-disclaimer'), data.footer.disclaimer);
+    }
+    var footlinks = document.getElementById('footlinks');
+    if (footlinks) {
+      footlinks.querySelectorAll('a[data-custom-link]').forEach(function (a) { a.remove(); });
+      (data.customPages || []).forEach(function (cp) {
+        if (cp && cp.enabled && cp.showInFooter && cp.slug) {
+          var a = document.createElement('a');
+          a.href = '/' + cp.slug;
+          a.textContent = cp.title || cp.slug;
+          a.setAttribute('data-custom-link', '1');
+          footlinks.insertBefore(a, document.getElementById('flgoogle'));
+        }
+      });
+    }
+
+    renderTestimonials(data);
+
     var root = document.documentElement;
-    var colorProperties = {
-      background: '--bg', surface: '--surface', ink: '--ink',
-      muted: '--muted', brand: '--brand', accent: '--accent'
-    };
+    var colorProperties = { background: '--bg', surface: '--surface', ink: '--ink', muted: '--muted', brand: '--brand', accent: '--accent' };
     Object.keys(colorProperties).forEach(function (key) {
       var value = theme[key];
-      if (typeof value === 'string' && /^#[0-9a-fA-F]{6}$/.test(value)) {
-        root.style.setProperty(colorProperties[key], value);
-      }
+      if (typeof value === 'string' && /^#[0-9a-fA-F]{6}$/.test(value)) root.style.setProperty(colorProperties[key], value);
     });
-
     var allowedFonts = ['Atkinson Hyperlegible', 'Arial', 'Verdana', 'Tahoma'];
-    if (allowedFonts.indexOf(theme.fontFamily) !== -1) {
-      document.body.style.fontFamily = '"' + theme.fontFamily + '", Verdana, Tahoma, sans-serif';
-    }
+    if (allowedFonts.indexOf(theme.fontFamily) !== -1) document.body.style.fontFamily = '"' + theme.fontFamily + '", Verdana, Tahoma, sans-serif';
 
-    root.dataset.cyberAnimations = theme.cyberAnimations === false ? 'false' : 'true';
-    var animationStyle = document.getElementById('cms-animation-settings');
-    if (!animationStyle) {
-      animationStyle = document.createElement('style');
-      animationStyle.id = 'cms-animation-settings';
-      document.head.appendChild(animationStyle);
+    var animStyle = document.getElementById('cms-animation-settings');
+    if (!animStyle) {
+      animStyle = document.createElement('style'); animStyle.id = 'cms-animation-settings';
+      document.head.appendChild(animStyle);
     }
-    animationStyle.textContent =
-      theme.cyberAnimations === false
-        ? '*{animation:none!important;transition:none!important;scroll-behavior:auto!important}'
-        : '';
+    animStyle.textContent = theme.cyberAnimations === false ? '*{animation:none!important;transition:none!important;scroll-behavior:auto!important}' : '';
   }
 
-  fetch(API_URL, { cache: 'no-store' })
-    .then(function (response) {
-      if (!response.ok) throw new Error('CMS request failed');
-      return response.json();
-    })
-    .then(applyContent)
-    .catch(function (error) {
-      console.warn('CMS content unavailable; using original homepage content.', error);
+  var isPreview = window.parent !== window && new URLSearchParams(location.search).get('cms-preview') === '1';
+  if (isPreview) {
+    window.addEventListener('message', function (ev) {
+      if (ev.origin !== location.origin || !ev.data) return;
+      if (ev.data.type === 'NCC_CMS_PREVIEW') applyContent(ev.data.content);
+      if (ev.data.type === 'NCC_CMS_SCROLL' && ev.data.target) {
+        var el = document.querySelector(ev.data.target);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     });
+    window.parent.postMessage({ type: 'NCC_CMS_PREVIEW_READY' }, location.origin);
+  } else {
+    renderTestimonials({});
+  }
+
+  fetch('/api/site-content', { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+    .then(function (d) { if (!isPreview) applyContent(d); })
+    .catch(function () {});
 })();
 </script>
 

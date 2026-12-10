@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
+<div id="cms-announcement" class="site-banner brand" hidden></div>
 <header>
   <div class="wrap">
     <a class="logo" href="/">Nelson Cyber Care</a>
@@ -97,29 +98,52 @@
 <footer>
   <div class="wrap">
     <p class="footlinks"><a href="/">Home</a> <a href="/doorbell-installation-lincoln-ca">Ring doorbell installation</a> <a href="/home-tech-help-lincoln-ca">Home tech help</a></p>
-    <p>© 2026 Nelson Cyber Care. Tyler Nelson. Lincoln, CA.</p>
-    <p>Nelson Cyber Care is an independent business and is not affiliated with or endorsed by the U.S. Marine Corps or the Department of Defense.</p>
+    <p id="footer-copy">© 2026 Nelson Cyber Care. Tyler Nelson. Lincoln, CA.</p>
+    <p id="footer-disclaimer">Nelson Cyber Care is an independent business and is not affiliated with or endorsed by the U.S. Marine Corps or the Department of Defense.</p>
   </div>
 </footer>
 <script>
-(async function connectDoorbellCMS() {
-  try {
-    const response = await fetch("/api/site-content", { cache: "no-store" });
-    if (!response.ok) throw new Error("CMS request failed: " + response.status);
-    const content = await response.json();
-    if (content.schemaVersion !== 1) throw new Error("Unsupported CMS content version.");
+(function () {
+  function setText(id, value) {
+    const el = document.getElementById(id);
+    if (el && value !== undefined && value !== null) el.textContent = String(value);
+  }
+  function money(value) {
+    const amount = Number(value);
+    if (!Number.isFinite(amount)) return null;
+    return new Intl.NumberFormat("en-US", {
+      style: "currency", currency: "USD",
+      maximumFractionDigits: 2, minimumFractionDigits: amount % 1 === 0 ? 0 : 2
+    }).format(amount);
+  }
 
-    function setText(id, value) {
-      const element = document.getElementById(id);
-      if (element && value !== undefined && value !== null) element.textContent = String(value);
+  function applySubpageCMS(content) {
+    if (!content || content.schemaVersion !== 1) return;
+
+    const banner = document.getElementById("cms-announcement");
+    const ann = content.announcement || {};
+    if (banner) {
+      if (ann.enabled && ann.text) {
+        banner.className = "site-banner " + (["brand", "accent", "alert"].includes(ann.style) ? ann.style : "brand");
+        const wrap = document.createElement("div"); wrap.className = "wrap";
+        const span = document.createElement("span"); span.textContent = ann.text;
+        wrap.appendChild(span);
+        if (ann.linkText && ann.linkUrl) {
+          const a = document.createElement("a"); a.className = "banner-link";
+          a.href = ann.linkUrl.startsWith("#") ? "/" + ann.linkUrl : ann.linkUrl;
+          a.textContent = ann.linkText;
+          wrap.appendChild(a);
+        }
+        banner.replaceChildren(wrap);
+        banner.hidden = false;
+      } else {
+        banner.hidden = true;
+      }
     }
-    function money(value) {
-      const amount = Number(value);
-      if (!Number.isFinite(amount)) return null;
-      return new Intl.NumberFormat("en-US", {
-        style: "currency", currency: "USD",
-        maximumFractionDigits: 2, minimumFractionDigits: amount % 1 === 0 ? 0 : 2
-      }).format(amount);
+
+    if (content.business?.name) {
+      const logo = document.querySelector(".logo");
+      if (logo) logo.textContent = content.business.name;
     }
 
     const phone = content.business?.phone;
@@ -136,16 +160,8 @@
       if (page.title) {
         setText("doorbell-title", page.title);
         document.title = page.title + " | Nelson Cyber Care";
-        const ogTitle = document.querySelector('meta[property="og:title"]');
-        if (ogTitle) ogTitle.content = page.title + " | Nelson Cyber Care";
       }
-      if (page.intro) {
-        setText("doorbell-intro", page.intro);
-        const description = document.querySelector('meta[name="description"]');
-        if (description) description.content = page.intro;
-        const ogDescription = document.querySelector('meta[property="og:description"]');
-        if (ogDescription) ogDescription.content = page.intro;
-      }
+      if (page.intro) setText("doorbell-intro", page.intro);
     }
 
     const pricing = content.pricing?.doorbell || {};
@@ -180,31 +196,28 @@
         const answer = document.createElement("p");
         summary.textContent = item.question;
         answer.textContent = item.answer;
-        details.appendChild(summary);
-        details.appendChild(answer);
+        details.append(summary, answer);
         fragment.appendChild(details);
       }
       if (fragment.childNodes.length) faqContainer.replaceChildren(fragment);
     }
 
-    const theme = content.theme || {};
-    const root = document.documentElement;
-    const colorProperties = {
-      background: "--bg", surface: "--surface", ink: "--ink",
-      muted: "--muted", brand: "--brand", accent: "--accent"
-    };
-    for (const [key, property] of Object.entries(colorProperties)) {
-      const value = theme[key];
-      if (typeof value === "string" && /^#[0-9a-fA-F]{6}$/.test(value)) {
-        root.style.setProperty(property, value);
-      }
+    if (content.footer) {
+      setText("footer-copy", content.footer.copyright);
+      setText("footer-disclaimer", content.footer.disclaimer);
     }
 
+    const theme = content.theme || {};
+    const root = document.documentElement;
+    const colorProperties = { background: "--bg", surface: "--surface", ink: "--ink", muted: "--muted", brand: "--brand", accent: "--accent" };
+    for (const [key, property] of Object.entries(colorProperties)) {
+      const value = theme[key];
+      if (typeof value === "string" && /^#[0-9a-fA-F]{6}$/.test(value)) root.style.setProperty(property, value);
+    }
     const allowedFonts = ["Atkinson Hyperlegible", "Arial", "Verdana", "Tahoma"];
     if (allowedFonts.includes(theme.fontFamily)) {
       document.body.style.fontFamily = `"${theme.fontFamily}", Verdana, Tahoma, sans-serif`;
     }
-
     let animationStyle = document.getElementById("cms-animation-settings");
     if (theme.cyberAnimations === false) {
       if (!animationStyle) {
@@ -216,8 +229,21 @@
     } else if (animationStyle) {
       animationStyle.remove();
     }
-  } catch (error) {
-    console.warn("Doorbell Installation CMS integration failed. Original page content remains active.", error);
+  }
+
+  const isPreview = window.parent !== window && new URLSearchParams(location.search).get("cms-preview") === "1";
+  if (isPreview) {
+    window.addEventListener("message", function (ev) {
+      if (ev.origin === location.origin && ev.data && ev.data.type === "NCC_CMS_PREVIEW") {
+        applySubpageCMS(ev.data.content);
+      }
+    });
+    window.parent.postMessage({ type: "NCC_CMS_PREVIEW_READY" }, location.origin);
+  } else {
+    fetch("/api/site-content", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then(applySubpageCMS)
+      .catch(() => {});
   }
 })();
 </script>

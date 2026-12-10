@@ -20,13 +20,18 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",Verdana,Tahoma,sans-serif;font-size:1.125rem;line-height:1.65}
 .wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
 
+.site-banner{padding:.6rem 0;font-size:.98rem;font-weight:700;text-align:center;color:#fff;background:var(--brand)}
+.site-banner.accent{background:var(--accent)}
+.site-banner.alert{background:#9a3412}
+.site-banner .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;justify-content:center}
+.site-banner .banner-link{color:#fff;text-decoration:underline;text-underline-offset:3px}
+
 header{border-bottom:1px solid var(--line);background:var(--surface)}
 header .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:center;justify-content:space-between;padding-top:.9rem;padding-bottom:.9rem}
 .logo{font-weight:700;font-size:1.25rem;color:var(--brand);text-decoration:none}
 .logo::before{content:"";display:inline-block;width:.75rem;height:.75rem;margin-right:.6rem;transform:rotate(45deg);border-radius:2px;background:linear-gradient(135deg,hsl(var(--h) 95% 60%),hsl(calc(var(--h) + 60) 95% 65%));box-shadow:0 0 10px hsl(var(--h) 95% 60% / .7)}
 header a.tel{color:var(--ink);font-weight:700;text-decoration:none}
 
-/* Sticky nav */
 .tabs{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
 .tabs .wrap{display:flex;gap:.35rem;padding-top:.35rem;padding-bottom:.35rem}
 .tabs a{flex:1;text-align:center;min-height:48px;display:flex;align-items:center;justify-content:center;padding:.4rem .5rem;font-weight:700;color:var(--ink);text-decoration:none;border-radius:.5rem;border-bottom:4px solid transparent}
@@ -37,7 +42,6 @@ header a.tel{color:var(--ink);font-weight:700;text-decoration:none}
 .tabs a.cta[aria-current]{color:var(--accent-ink);box-shadow:0 0 0 3px hsl(var(--h) 90% 60% / .6)}
 .tabs a:focus-visible{outline:3px solid var(--brand);outline-offset:-3px}
 
-/* Typography & sections */
 h1,h2,h3{line-height:1.2;margin:0 0 .6rem}
 h1{font-size:clamp(2rem,5.5vw,3.25rem);max-width:20ch}
 h2{font-size:clamp(1.55rem,3.5vw,2.1rem)}
@@ -49,14 +53,12 @@ section h2::after{content:"";display:block;width:3.5rem;height:4px;margin-top:.5
 .lead{font-size:1.25rem;color:var(--muted)}
 .note{color:var(--muted);font-size:1rem;margin-top:1.25rem}
 
-/* Buttons & focus */
 .actions{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:1.5rem}
 .btn{display:inline-block;padding:.85rem 1.5rem;border-radius:.5rem;font:inherit;font-weight:700;text-decoration:none;border:2px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer}
 .btn:disabled{opacity:.65;cursor:wait}
 .btn.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
 a:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
 
-/* Cyber hero */
 @property --h{syntax:'<number>';inherits:true;initial-value:190}
 @keyframes hue{from{--h:170}to{--h:270}}
 .hero{position:relative;overflow:hidden;color:#eaf6fb;background:#07131d;padding:4rem 0 3.75rem;display:flex;align-items:center}
@@ -65,13 +67,7 @@ a:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,text
 .o1{width:26rem;height:26rem;top:-9rem;left:-6rem;background:hsl(var(--h) 90% 50%);animation:drift 18s ease-in-out infinite alternate}
 .o2{width:22rem;height:22rem;bottom:-10rem;right:-4rem;background:hsl(calc(var(--h) + 60) 90% 50%);animation:drift 22s ease-in-out infinite alternate-reverse}
 @keyframes drift{to{transform:translate(4rem,2rem) scale(1.15)}}
-@keyframes orbit{
-  0%{left:-8%;top:-45%}
-  25%{left:68%;top:-45%}
-  50%{left:68%;top:55%}
-  75%{left:-8%;top:55%}
-  100%{left:-8%;top:-45%}
-}
+@keyframes orbit{0%{left:-8%;top:-45%}25%{left:68%;top:-45%}50%{left:68%;top:55%}75%{left:-8%;top:55%}100%{left:-8%;top:-45%}}
 @media (prefers-reduced-motion:no-preference){
   .hero .o1,.hero .o2{right:auto;bottom:auto;animation:orbit 56s ease-in-out infinite}
   .hero .o2{animation-delay:-28s}
@@ -103,13 +99,11 @@ a:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,text
 @keyframes blink{50%{opacity:0}}
 .glow-line{height:3px;background:linear-gradient(90deg,transparent,hsl(var(--h) 95% 60%),hsl(calc(var(--h) + 60) 95% 65%),transparent)}
 
-/* About & portrait */
 .about{display:grid;gap:2rem;grid-template-columns:minmax(0,15rem) minmax(0,1fr);align-items:start}
 .photo{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 18%;border-radius:.6rem;border:1px solid var(--line);background:var(--surface)}
 .photo-ph{display:flex;align-items:center;justify-content:center;font-size:3.5rem;font-weight:700;color:var(--brand)}
 @media (max-width:40rem){.about{grid-template-columns:1fr}.photo{max-width:14rem}}
 
-/* Testimonials */
 .reviews{border:2px dashed var(--line);border-radius:.6rem;padding:1.5rem;max-width:40rem;color:var(--muted)}
 figure.quote{margin:0 0 1.25rem;padding-left:1rem;border-left:4px solid var(--accent);max-width:50rem}
 figure.quote blockquote{margin:0 0 .4rem}
@@ -122,7 +116,6 @@ figure.quote figcaption{color:var(--muted);font-size:1rem}
 #glink,#calopen{color:#0b6fa8;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 #glink:hover,#calopen:hover{text-decoration-thickness:2px}
 
-/* Packages & pricing */
 .plans{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(15.5rem,1fr));margin-top:1.5rem;align-items:start}
 .plan{position:relative;border:2px solid var(--line);border-radius:.6rem;padding:1.4rem;background:var(--surface);transition:transform .2s,box-shadow .2s}
 .plan:hover{transform:translateY(-4px);box-shadow:0 8px 28px hsl(var(--h) 80% 50% / .22)}
@@ -155,7 +148,6 @@ figure.quote figcaption{color:var(--muted);font-size:1rem}
 .deal h3:first-child{margin-top:0}
 .deal .price small{font-size:1rem;color:var(--muted);font-weight:400}
 
-/* FAQ & Promises */
 .promises{padding-left:1.2rem;max-width:62ch}
 .promises li{margin-bottom:.6rem}
 .faq{max-width:46rem;margin-top:1.5rem}
@@ -167,7 +159,6 @@ figure.quote figcaption{color:var(--muted);font-size:1rem}
 .faq details[open] summary::after{content:"\2212"}
 .faq details p{padding:0 1.2rem;margin:0 0 1rem}
 
-/* Booking & Form */
 .steps{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));margin:1.5rem 0 .5rem}
 .steps div{border:1px solid var(--line);border-radius:.6rem;padding:1.1rem 1.2rem;background:var(--surface)}
 .steps .n{display:inline-flex;align-items:center;justify-content:center;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:700;margin-bottom:.4rem}
@@ -192,7 +183,6 @@ textarea{min-height:7rem;resize:vertical}
 #fmsg.ok{color:var(--accent)}
 #fmsg.err{color:#a82020}
 
-/* Subpages */
 .prices{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));margin:1.25rem 0}
 .prices div{border:2px solid var(--brand);border-radius:.6rem;padding:1.1rem 1.3rem;background:var(--bg)}
 .prices .price{margin:.2rem 0 .3rem}
@@ -203,12 +193,10 @@ section.page ul{padding-left:1.2rem;max-width:62ch}
 section.page li{margin-bottom:.55rem}
 section.page .faq{margin-top:1rem}
 
-/* Footer */
 footer{padding:2rem 0;color:var(--muted);font-size:1rem;border-top:1px solid var(--line);background:var(--surface)}
 .footlinks{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin:0 0 1rem}
 .footlinks a{color:var(--brand);font-weight:700}
 
-/* Responsive & Reduced Motion */
 @media (max-width:40rem){
   section{padding:2.25rem 0}
   .hero{padding:2.5rem 0 2.25rem}

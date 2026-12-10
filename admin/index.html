@@ -16,17 +16,19 @@
         <span><strong>Nelson Cyber Care</strong><small>ADMIN CONSOLE</small></span>
       </a>
       <nav class="side-nav" aria-label="Dashboard sections">
-        <button class="nav-button active" data-view="content"> <span>▤</span> Content</button>
+        <button class="nav-button active" data-view="content"><span>▤</span> Content</button>
         <button class="nav-button" data-view="pricing"><span>$</span> Pricing</button>
         <button class="nav-button" data-view="appearance"><span>◐</span> Appearance</button>
         <button class="nav-button" data-view="faqs"><span>?</span> FAQs</button>
         <button class="nav-button" data-view="testimonials"><span>☆</span> Testimonials</button>
-        <button class="nav-button" data-view="preview"><span>◫</span> Preview draft</button>
-        <button class="nav-button" data-view="history"><span>↶</span> Version history</button>
+        <button class="nav-button" data-view="pages"><span>＋</span> Custom Pages</button>
+        <button class="nav-button" data-view="inquiries"><span>✉</span> Inquiries <span id="inquiry-badge" class="nav-badge" hidden>0</span></button>
+        <button class="nav-button" data-view="preview"><span>◫</span> Preview site</button>
+        <button class="nav-button" data-view="history"><span>↶</span> History &amp; Backups</button>
       </nav>
       <div class="sidebar-bottom">
         <a href="/" target="_blank" rel="noopener">View public website ↗</a>
-        <p>Access-protected dashboard</p>
+        <p>Ctrl/Cmd + S to save draft</p>
       </div>
     </aside>
 
@@ -38,6 +40,7 @@
         </div>
         <div class="top-actions">
           <span id="save-status" class="save-status">Loading…</span>
+          <button id="discard-draft" class="button ghost" type="button" hidden>Discard edits</button>
           <button id="save-draft" class="button secondary" type="button">Save draft</button>
           <button id="publish" class="button primary" type="button">Publish CMS version</button>
         </div>
@@ -45,40 +48,48 @@
 
       <div id="notice" class="notice" role="status" aria-live="polite"></div>
       <div class="integration-notice">
-        <strong>CMS active:</strong> Published changes update text, pricing, FAQs, and shared appearance on your homepage, Home Tech Help page, and Ring Doorbell Installation page. Your online booking calendar, contact form, and Google Sheets testimonials feed remain connected to their existing services.
+        <strong>Full CMS Connected:</strong> All public pages, custom landing pages, pricing, FAQs, appearance, announcement banners, and the full-site live preview are connected to this dashboard.
       </div>
 
       <section id="view-content" class="view active" aria-labelledby="view-title">
         <div class="section-intro">
-          <h2>Business and page content</h2>
-          <p>Edit the words and contact details used by the website. Save a draft before publishing.</p>
+          <div>
+            <h2>Business, page copy &amp; SEO</h2>
+            <p>Control every headline, announcement banner, booking step, expectation, footer note, and search snippet.</p>
+          </div>
         </div>
         <div id="content-fields" class="card-grid"></div>
       </section>
 
       <section id="view-pricing" class="view" aria-labelledby="view-title">
         <div class="section-intro">
-          <h2>Prices and services</h2>
-          <p>These values are initialized from the prices currently shown in the source files you supplied.</p>
+          <div>
+            <h2>Packages, checklists, services &amp; fees</h2>
+            <p>Edit prices, add or reorder services, and manage every bullet point inside each package.</p>
+          </div>
         </div>
         <div id="pricing-fields" class="card-grid"></div>
       </section>
 
       <section id="view-appearance" class="view" aria-labelledby="view-title">
         <div class="section-intro">
-          <h2>Shared appearance</h2>
-          <p>Adjust the shared theme tokens used across your public pages.</p>
+          <div>
+            <h2>Theme, contrast &amp; visual effects</h2>
+            <p>Customize colors and fonts while verifying WCAG readability contrast for seniors.</p>
+          </div>
         </div>
         <div id="appearance-fields" class="card-grid"></div>
       </section>
 
       <section id="view-faqs" class="view" aria-labelledby="view-title">
         <div class="section-intro">
-          <h2>Frequently asked questions</h2>
-          <p>Manage FAQ entries for each active public page.</p>
+          <div>
+            <h2>Frequently asked questions</h2>
+            <p>Add, edit, and reorder FAQs for any public page.</p>
+          </div>
         </div>
         <div class="card faq-card">
-          <div class="field-row compact-row">
+          <div class="compact-row">
             <label for="faq-page">Page</label>
             <select id="faq-page">
               <option value="home">Homepage</option>
@@ -93,32 +104,101 @@
 
       <section id="view-testimonials" class="view" aria-labelledby="view-title">
         <div class="section-intro">
-          <h2>Testimonials</h2>
-          <p>Add or edit dashboard-managed testimonials. The existing homepage Google Sheets feed remains the live source until we deliberately migrate it.</p>
+          <div>
+            <h2>Testimonials</h2>
+            <p>Choose how testimonials appear on your homepage, or import rows directly from your Google Sheet.</p>
+          </div>
         </div>
         <div class="card">
           <div id="testimonial-list"></div>
-          <button id="add-testimonial" type="button" class="button secondary">＋ Add testimonial</button>
+          <div class="entry-actions">
+            <button id="add-testimonial" type="button" class="button secondary">＋ Add testimonial</button>
+            <button id="import-testimonials" type="button" class="button ghost">⇩ Import from Google Sheet</button>
+          </div>
         </div>
+      </section>
+
+      <section id="view-pages" class="view" aria-labelledby="view-title">
+        <div class="section-intro">
+          <div>
+            <h2>Custom landing pages</h2>
+            <p>Build extra local service pages (for example, <code>/rocklin-wifi-security</code>) without touching HTML.</p>
+          </div>
+          <button id="add-custom-page" type="button" class="button primary">＋ New landing page</button>
+        </div>
+        <div id="custom-pages-list"></div>
+      </section>
+
+      <section id="view-inquiries" class="view" aria-labelledby="view-title">
+        <div class="section-intro">
+          <div>
+            <h2>Contact form inquiries</h2>
+            <p>Messages submitted through your website contact form are logged here for tracking.</p>
+          </div>
+          <button id="refresh-inquiries" type="button" class="button secondary">↻ Refresh</button>
+        </div>
+        <div id="inquiries-list"></div>
       </section>
 
       <section id="view-preview" class="view" aria-labelledby="view-title">
         <div class="section-intro">
-          <h2>Draft preview</h2>
-          <p>A safe text preview of the current draft. It does not alter the public website.</p>
+          <div>
+            <h2>Full-site live draft preview</h2>
+            <p>Inspect every page at desktop, tablet, and mobile sizes with your unsaved draft changes applied live.</p>
+          </div>
         </div>
-        <div id="draft-preview" class="preview-frame"></div>
+        <div class="preview-toolbar">
+          <div class="preview-controls">
+            <select id="preview-page-select" aria-label="Choose page to preview">
+              <option value="/">Homepage (/)</option>
+              <option value="/home-tech-help-lincoln-ca">Home Tech Help</option>
+              <option value="/doorbell-installation-lincoln-ca">Ring Doorbell Installation</option>
+            </select>
+            <div class="viewport-group" role="group" aria-label="Viewport size">
+              <button type="button" class="button sm secondary" data-vp="desktop">Desktop</button>
+              <button type="button" class="button sm ghost" data-vp="tablet">Tablet</button>
+              <button type="button" class="button sm ghost" data-vp="mobile">Mobile</button>
+            </div>
+            <div id="preview-jump-group" class="jump-group">
+              <button type="button" class="button sm ghost" data-jump="#home">Hero</button>
+              <button type="button" class="button sm ghost" data-jump="#about">About</button>
+              <button type="button" class="button sm ghost" data-jump="#packages">Packages</button>
+              <button type="button" class="button sm ghost" data-jump="#doorbell">Doorbell</button>
+              <button type="button" class="button sm ghost" data-jump="#faq">FAQ</button>
+              <button type="button" class="button sm ghost" data-jump="#booking">Booking</button>
+            </div>
+          </div>
+          <div class="preview-controls">
+            <a id="preview-open-live" class="button sm ghost" href="/" target="_blank" rel="noopener">Open live page ↗</a>
+          </div>
+        </div>
+        <div class="preview-stage">
+          <iframe id="site-preview-frame" class="preview-iframe" title="Full-site draft preview"></iframe>
+        </div>
+        <div class="card diff-card">
+          <h3>Changes compared to currently published site</h3>
+          <div id="preview-diff"></div>
+        </div>
       </section>
 
       <section id="view-history" class="view" aria-labelledby="view-title">
         <div class="section-intro">
-          <h2>Version history</h2>
-          <p>Published versions are saved as snapshots. Restoring a version copies it into the draft; it does not publish automatically.</p>
+          <div>
+            <h2>Version history, activity &amp; backups</h2>
+            <p>Restore previous snapshots to your draft or export/import a full JSON backup.</p>
+          </div>
+          <div class="entry-actions">
+            <button id="export-json" type="button" class="button secondary">⇩ Export JSON backup</button>
+            <label class="button ghost" style="margin:0;cursor:pointer">⇧ Import JSON<input id="import-json" type="file" accept="application/json" hidden></label>
+          </div>
         </div>
-        <div id="history-list" class="card history-card"></div>
+        <div class="history-grid">
+          <div id="history-list" class="card"></div>
+          <div id="activity-list" class="card"></div>
+        </div>
       </section>
 
-      <footer class="main-footer">Nelson Cyber Care · Admin dashboard foundation · <span id="signed-in-as">Checking access…</span></footer>
+      <footer class="main-footer">Nelson Cyber Care · Admin console · <span id="signed-in-as">Checking access…</span></footer>
     </main>
   </div>
 </body>
